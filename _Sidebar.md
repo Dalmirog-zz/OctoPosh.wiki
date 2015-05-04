@@ -1,12 +1,17 @@
 **Getting Started**
 
-   1. [[Installing the module|Installing the module]]
-   2. [[Setting credentials|Setting credentials]]
-   3. [[Getting started like a PRO|Getting started like a PRO]]
+   [[Installing the module|Installing the module]]
+   [[Setting credentials|Setting credentials]]
+   [[Getting started like a PRO|Getting started like a PRO]]
 
 **Cmdlets**
 
-   1. [[Set-OctopusConnectionInfo|Set-OctopusConnectionInfo]]
-   2. [[Get-OctopusConnectionInfo|Get-OctopusConnectionInfo]]
-   3. [[New-OctopusAPIKey|New-OctopusAPIKey]]
-
+   [[Set-OctopusConnectionInfo|Set-OctopusConnectionInfo]]
+   [[Get-OctopusConnectionInfo|Get-OctopusConnectionInfo]]
+   [[Get-OctopusProject|Get-OctopusProject]]
+   [[Get-OctopusProjectGroup|Get-OctopusProjectGroup]]
+   [[Get-OctopusProjectVariable|Get-OctopusProjectVariable]]
+   [[Get-OctopusDeployment|Get-OctopusDeployment]]
+   [[Get-OctopusEnvironment|Get-OctopusEnvironment]]
+   [[Get-|New-OctopusAPIKey]]
+   [[New-OctopusAPIKey|New-OctopusAPIKey]]
