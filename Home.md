@@ -6,4 +6,6 @@ The goal of this module is for it to be the go-to place to programatically get i
 
 ## Getting Started
 
-Use the sidebar on the right to learn more about the cmdlets that are inside of the module
+Use the sidebar on the right to learn more about the cmdlets that are inside of the module.
+
+You might wanna start by reading [How to setup your credentials](https://github.com/Dalmirog/OctoPosh/wiki/Setting-Credentials)
