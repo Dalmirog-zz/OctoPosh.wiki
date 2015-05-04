@@ -6,5 +6,6 @@
 **Cmdlets**
 
    1. [[Set-OctopusConnectionInfo|Set-OctopusConnectionInfo]]
-   2. [[New-OctopusAPIKey|New-OctopusAPIKey]]
+   2. [[Get-OctopusConnectionInfo|Get-OctopusConnectionInfo]]
+   3. [[New-OctopusAPIKey|New-OctopusAPIKey]]
 
