@@ -1,7 +1,7 @@
 **Getting Started**
 
    1. [[Installing the module|Installing the module]]
-   2. [[Links|Links]]
+   2. [[Setting credentials|Setting credentials]]
    3. [[Errors|Errors]]
 
 **Cmdlets**
