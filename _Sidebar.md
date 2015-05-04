@@ -1,10 +1,10 @@
 **Getting Started**
 
-   1. [[Authentication|Installing the module]]
+   1. [[Installing the module|Installing the module]]
    2. [[Links|Links]]
    3. [[Errors|Errors]]
 
-**Resources**
+**Cmdlets**
 
    1. [[Artifacts|Artifacts]]
    2. [[BackupConfigurations|BackupConfigurations]]
