@@ -1,1 +1,24 @@
-adas
+## From Oneget/Nuget
+
+Coming soon!
+
+## From Github
+
+1 - Download the module from the [Github project page](https://github.com/Dalmirog/OctoPosh)
+
+![](http://s6.postimg.org/3yuw6opoh/download.jpg)
+
+
+2 - Right click on the downloaded zip -> **Properties -> **Unblock File**
+
+![](http://s6.postimg.org/lllldt88x/unblock.jpg)
+
+3 -  Create a folder called *OctoPosh* under your [PSModulePath](https://msdn.microsoft.com/en-us/library/dd878326%28v=vs.85%29.aspx). Use *C:\Program Files\WindowsPowerShell\Modules* if its on the list of Module Paths.
+
+4 - Extract the contents of the zip on the new *OctoPosh* folder
+
+![](http://s6.postimg.org/5q1co9729/folder.jpg)
+
+5 - Open a powershell console and run ```Get-command -module OctoPosh``` to list all the module's cmdlets
+
+![](http://s6.postimg.org/ssrvnf8jl/powershell.jpg)
