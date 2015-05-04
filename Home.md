@@ -6,4 +6,4 @@ The goal of this module is for it to be the go-to place to programatically get i
 
 ## Getting Started
 
-Use the sidebar on the right to learn more about what the cmdlets that are inside of the module
+Use the sidebar on the right to learn more about the cmdlets that are inside of the module
