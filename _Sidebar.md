@@ -1,6 +1,6 @@
-**General concepts**
+**Getting Started**
 
-   1. [[Authentication|Authentication]]
+   1. [[Authentication|Installing the module]]
    2. [[Links|Links]]
    3. [[Errors|Errors]]
 
