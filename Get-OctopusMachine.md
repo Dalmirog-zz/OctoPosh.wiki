@@ -20,69 +20,30 @@ This cmdlet returns info about Octopus machines (tentacles)
 
 ###Examples
 
-**Getting the variable set of one project**
+**Gets the machine with the name "Database_Prod"**
+
 ```
-Get-OctopusProjectVariable -Projectname MyProject
-```
-or
-```
-Get-OctopusProject -name MyProject | Get-OctopusProjectVariable
+PS C:\>Get-OctopusMachine -Name "Database_Prod"
 ```
 
-The output should look like this
+**Gets all the machines which name is like "*_Prod"**
 ```
-ProjectName    : MyProject
-Variables      : {@{Name=ConnectionString; Value=Server=myServerAddress;Database=myDataBase;User Id=myUsername;
-                 Password=myPassword;; Scope=Environment = (Environments-38) && Role = (Test-RoleA); IsSensitive=False; IsEditable=True; Prompt=}, 
-                 @{Name=SiteName; Value=MySite; Scope=Role = (WebServer); IsSensitive=False; IsEditable=True; 
-                 Prompt=Octopus.Platform.Model.VariablePromptOptions}}
-LastModifiedOn : 5/4/2015 11:41:00 AM -03:00
-LastModifiedBy : dalmiro
-Resource       : Octopus.Client.Model.VariableSetResource
+PS C:\>Get-OctopusMachine -Name "*_Prod"
 ```
 
-If you wanna see the names and values of the variables in a more readable way, just expand the **Variables** Property
+**Gets all the machines on the environments "Staging","UAT"**
 ```
-Get-OctopusProjectVariable -Projectname MyProject | Select -ExpandProperty Variables
+PS C:\>Get-OctopusMachine -EnvironmentName "Staging","UAT"
 ```
-```
-Name        : ConnectionString
-Value       : Server=myServerAddress;Database=myDataBase;User Id=myUsername;
-              Password=myPassword;
-Scope       : {[Environment, Environments-38], [Role, Test-RoleA]}
-IsSensitive : False
-IsEditable  : True
-Prompt      : 
 
-Name        : SiteName
-Value       : MySite
-Scope       : {[Role, WebServer]}
-IsSensitive : False
-IsEditable  : True
-Prompt      : Octopus.Platform.Model.VariablePromptOptions
+**Gets all the machines with the string "*:10933" at the end of the URL**
+```
+PS C:\>Get-OctopusMachine -URL "*:10933"
+```
+
+**Gets all the machines registered in "Listening" mode. "Polling" is also a valid value**
+```
+PS C:\>Get-OctopusMachine -Mode Listening
 ```
 
 
-
-
-**Getting all the variable sets that include a variable with a specific name**
-
-```
-$VariableName = "ConnectionString"
-Get-OctopusProjectVariable | where {$_.variables.name -eq $VariableName}
-```
-
-
-**Getting all the variable sets that include a variable with a specific value**
-
-```
-$VariableValue = "MySiteName"
-Get-OctopusProjectVariable | where {$_.variables.value -eq $VariableValue}
-```
-
-
-**Getting the variable sets of all the projects inside a Project Group**
-
-```
-Get-OctopusProjectGroup -Name test | select -ExpandProperty Projects | Get-OctopusProjectVariable
-```
