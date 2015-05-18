@@ -1,10 +1,8 @@
-## Using Chocolatey
+## Using Chocolatey (recommended)
 
-1 - Get chocolatey
+1 - Get chocolatey. https://chocolatey.org/
 
-2 - Run:
-
-`cinst Octoposh -source "http://www.nuget.org/api/v2/"`
+2 - Run - `cinst Octoposh -source "http://www.nuget.org/api/v2/"`
 
 ## From Github
 
