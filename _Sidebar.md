@@ -29,4 +29,5 @@
 - [[Set-OctopusSMTPConfig|Set-OctopusSMTPConfig]]
 - [[Set-OctopusUserAccountStatus|Set-OctopusUserAccountStatus]]
 - [[Start-OctopusHealthCheck|Start-OctopusHealthCheck]]
+- [[Start-OctopusRetentionPolicy|Start-OctopusRetentionPolicy]]
 - [[Unblock-OctopusRelease|Unblock-OctopusRelease]]
