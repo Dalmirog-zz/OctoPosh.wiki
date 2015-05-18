@@ -1,6 +1,9 @@
-## From Oneget/Nuget
+## Using Chocolatey
 
-Coming soon!
+1 - Get chocolatey
+
+2 - Run this command:
+`cinst Octoposh -source "http://www.nuget.org/api/v2/"`
 
 ## From Github
 
