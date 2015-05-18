@@ -2,7 +2,8 @@
 
 1 - Get chocolatey
 
-2 - Run this command:
+2 - Run:
+
 `cinst Octoposh -source "http://www.nuget.org/api/v2/"`
 
 ## From Github
