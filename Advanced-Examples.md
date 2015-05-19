@@ -27,11 +27,11 @@ $p = Get-OctopusResourceModel -Resource Project
 $pg = Get-OctopusProjectGroup -name "MyProjectGroupw"
 $lc = Get-OctopusLifecycle -name "MyLifeCycle"
 
-#adding properties to the object
+#Add mandatory properties to the object
 $p.name = "MyNewProject"
 $p.ProjectGroupID = $pg.id
 $p.LifecycleId = $lc.id
 
-#creating the project
+#Create the project
 New-OctopusResource -Resource $p
 ```
