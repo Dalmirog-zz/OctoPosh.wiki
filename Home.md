@@ -11,3 +11,9 @@ Use the sidebar on the right to learn more about the cmdlets that are inside of 
 You might wanna start by reading:
 - [How to Install the module](https://github.com/Dalmirog/OctoPosh/wiki/Installing-the-module)
 - [How to setup your credentials](https://github.com/Dalmirog/OctoPosh/wiki/Setting-Credentials)
+
+##Start using the cmdlets
+
+Once you install the module and setup your credentials, you can either use the articles on this wiki to learn the syntax of each cmdlet, or you can run `Get-Help [cmdlet name] -full` from Powershell.
+
+The documentation of this wiki is programatically populated from the cmdlets built-in help. So all the examples and descriptions will always be consistently the same.
