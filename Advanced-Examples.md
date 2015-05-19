@@ -4,7 +4,10 @@ If you'd like to see an example here, let us know on [Gitter](https://gitter.im/
 
 ##Creating resources
 
-Most of the examples to create resources on Octopus involve using the `get-OctopusResourceModel` and `New-OctopusResource` cmdlets. Here's a list of the most common uses
+Most of the examples to create resources on Octopus involve 
+- Using the `get-OctopusResourceModel` to create a resource object.
+- Adding values to mandatory properties of the object.
+- Using `New-OctopusResource` to create the resource.
 
 ###Project Group
 ```
