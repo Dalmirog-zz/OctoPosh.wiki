@@ -43,13 +43,15 @@ Process
         "###Summary" | Out-File $OutFile -Append
         $null = "$($help.Synopsis)`n" | Out-File $OutFile -Append
 
-        $help.syntax | clip.exe ; Get-Clipboard -OutVariable Syntax
+        $help.syntax | clip.exe ; Get-Clipboard -OutVariable Syntax | Out-Null
         "###Syntax" | Out-File $OutFile -Append
         " `````` `n$($syntax)`n `````` `n" | Out-File $OutFile -Append
 
         "###Examples" | Out-File $OutFile -Append
         foreach ($example in $help.examples.example){
-            "$($example.title)`n" | Out-File $OutFile -Append
+            $title = $example.title.Replace("-","").trim().insert(0,"**").insert(11,"**")
+
+            "$title`n" | Out-File $OutFile -Append
             "$($example.remarks.text)`n" | Out-File $OutFile -Append
             " `````` `nPS C:\>$($example.code)`n `````` `n`n" | Out-File $OutFile -Append
         }
