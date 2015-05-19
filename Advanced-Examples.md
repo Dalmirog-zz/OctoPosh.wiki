@@ -6,4 +6,32 @@ If you'd like to see an example here, let us know on [Gitter](https://gitter.im/
 
 Most of the examples to create resources on Octopus involve using the `get-OctopusResourceModel` and `New-OctopusResource` cmdlets. Here's a like of the most common uses
 
+###Project Group
+```
+#Create a Project Group object
+$Pg = Get-OctopusResourceModel -Resource ProjectGroup
+
+#Add a name to the Project Group
+$Pg.Name = "MyProjectGroup"
+
+#Create the Project Group
+New-OctopusResource -Resource $Pg
+```
+
 ###Project
+```
+#Create a project object
+$p = Get-OctopusResourceModel -Resource Project
+
+#Get PGroup and Lifecycle. Needed to create a project
+$pg = Get-OctopusProjectGroup -name "MyProjectGroupw"
+$lc = Get-OctopusLifecycle -name "MyLifeCycle"
+
+#adding properties to the object
+$p.name = "MyNewProject"
+$p.ProjectGroupID = $pg.id
+$p.LifecycleId = $lc.id
+
+#creating the project
+New-OctopusResource -Resource $p
+```
