@@ -2,7 +2,6 @@
 
 - [[Installing the module|Installing the module]]
 - [[Setting credentials|Setting credentials]]
-- [[Getting started like a PRO|Getting started like a PRO]]
 
 **Cmdlets**
 
