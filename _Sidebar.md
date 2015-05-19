@@ -3,6 +3,10 @@
 - [[Installing the module|Installing the module]]
 - [[Setting credentials|Setting credentials]]
 
+**Advanced**
+
+- [[Advanced Examples|Advanced Examples]]
+
 **Cmdlets**
 
 - [[Block-OctopusRelease|Block-OctopusRelease]]
