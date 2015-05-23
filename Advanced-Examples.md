@@ -26,7 +26,7 @@ New-OctopusResource -Resource $Pg
 #Create a project object
 $p = Get-OctopusResourceModel -Resource Project
 
-#Get PGroup and Lifecycle. Needed to create a project
+#Get ProjectGroup and Lifecycle to use their IDs to create the project
 $pg = Get-OctopusProjectGroup -name "MyProjectGroupw"
 $lc = Get-OctopusLifecycle -name "MyLifeCycle"
 
