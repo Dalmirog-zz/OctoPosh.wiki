@@ -41,10 +41,21 @@ Process
         $help = Get-Help $cmdlet
 
         "###Summary" | Out-File $OutFile -Append
-        $null = "$($help.Synopsis)`n" | Out-File $OutFile -Append
+        #$null = "$($help.Synopsis)`n" | Out-File $OutFile -Append
+        "$($help.Synopsis)`n" | Out-File $OutFile -Append
 
-        $help.syntax | clip.exe ; Get-Clipboard -OutVariable Syntax | Out-Null
+        "###Parameters" | Out-File $OutFile -Append
+
+        "| Name | DataType          | Description |" | Out-File $OutFile -Append
+        "| ------------- | ----------- | ----------- |" | Out-File $OutFile -Append
+        foreach($parameter in $help.parameters.parameter){
+            $parameter.description| clip.exe ; Get-Clipboard -OutVariable description | Out-Null
+            "| $($parameter.Name) | $($parameter.type.name) | $description |" | Out-File $OutFile -Append
+        }
+        "" | Out-File $OutFile -Append
+
         "###Syntax" | Out-File $OutFile -Append
+        $help.syntax | clip.exe ; Get-Clipboard -OutVariable Syntax | Out-Null
         " `````` `n$($syntax)`n `````` `n" | Out-File $OutFile -Append
 
         "###Examples" | Out-File $OutFile -Append
@@ -53,7 +64,7 @@ Process
 
             "$title`n" | Out-File $OutFile -Append
             "$($example.remarks.text)`n" | Out-File $OutFile -Append
-            " `````` `nPS C:\>$($example.code)`n `````` `n`n" | Out-File $OutFile -Append
+            " `````` `nPS C:\>$($example.code)`n `````` `n" | Out-File $OutFile -Append
         }
 
         Write-Verbose "Finished processing: $outfile"
