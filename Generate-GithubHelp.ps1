@@ -1,4 +1,4 @@
-﻿[CmdletBinding(DefaultParameterSetName='Parameter Set 1')]
+﻿[CmdletBinding(DefaultParameterSetName='GetHelp')]
 [Alias()]    
 Param
 (
@@ -15,7 +15,7 @@ Param
 )
 
 Begin
-{
+{    
     $cmdlets = Get-Command -Module $Module | select -ExpandProperty Name
 }
 Process
@@ -44,15 +44,20 @@ Process
         #$null = "$($help.Synopsis)`n" | Out-File $OutFile -Append
         "$($help.Synopsis)`n" | Out-File $OutFile -Append
 
-        "###Parameters" | Out-File $OutFile -Append
+        if(![string]::IsNullOrEmpty($help.parameters)){
 
-        "| Name | DataType          | Description |" | Out-File $OutFile -Append
-        "| ------------- | ----------- | ----------- |" | Out-File $OutFile -Append
-        foreach($parameter in $help.parameters.parameter){
-            $parameter.description| clip.exe ; Get-Clipboard -OutVariable description | Out-Null
-            "| $($parameter.Name) | $($parameter.type.name) | $description |" | Out-File $OutFile -Append
+            "###Parameters" | Out-File $OutFile -Append
+
+            "| Name | DataType          | Description |" | Out-File $OutFile -Append
+            "| ------------- | ----------- | ----------- |" | Out-File $OutFile -Append
+        
+            foreach($parameter in $help.parameters.parameter){
+                $parameter.description| clip.exe ; Get-Clipboard -OutVariable description | Out-Null
+                "| $($parameter.Name) | $($parameter.type.name) | $description |" | Out-File $OutFile -Append
+            }
+
+            "" | Out-File $OutFile -Append
         }
-        "" | Out-File $OutFile -Append
 
         "###Syntax" | Out-File $OutFile -Append
         $help.syntax | clip.exe ; Get-Clipboard -OutVariable Syntax | Out-Null
@@ -76,3 +81,4 @@ End
 {
         
 }
+
