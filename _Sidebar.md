@@ -13,6 +13,7 @@
 - [[Get-OctopusConnectionInfo|Get-OctopusConnectionInfo]]
 - [[Get-OctopusDeployment|Get-OctopusDeployment]]
 - [[Get-OctopusEnvironment|Get-OctopusEnvironment]]
+- [[Get-OctopusFeed|Get-OctopusFeed]]
 - [[Get-OctopusLifeCycle|Get-OctopusLifeCycle]]
 - [[Get-OctopusMachine|Get-OctopusMachine]]
 - [[Get-OctopusMaintenanceMode|Get-OctopusMaintenanceMode]]
