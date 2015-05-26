@@ -36,5 +36,5 @@
 - [[Start-OctopusRetentionPolicy|Start-OctopusRetentionPolicy]]
 - [[Unblock-OctopusRelease|Unblock-OctopusRelease]]
 
-**Cmdlets**
+**Release Notes**
 - [[Release Notes|Release Notes]]
