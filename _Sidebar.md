@@ -35,3 +35,6 @@
 - [[Start-OctopusHealthCheck|Start-OctopusHealthCheck]]
 - [[Start-OctopusRetentionPolicy|Start-OctopusRetentionPolicy]]
 - [[Unblock-OctopusRelease|Unblock-OctopusRelease]]
+
+**Cmdlets**
+- [[Release Notes|Release Notes]]
