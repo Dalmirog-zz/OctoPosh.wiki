@@ -2,7 +2,8 @@
 
 1 - Get chocolatey. https://chocolatey.org/
 
-2 - Run - `cinst Octoposh -source "http://www.nuget.org/api/v2/"`
+2 - Open a Powershell console as Admin and run: 
+`cinst Octoposh -source "http://www.nuget.org/api/v2/"`
 
 ## From PowershellGallery
 
