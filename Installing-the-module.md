@@ -4,6 +4,13 @@
 
 2 - Run - `cinst Octoposh -source "http://www.nuget.org/api/v2/"`
 
+## From PowershellGallery
+
+1 - Run - `Install-Module -Name Octoposh`
+
+The Install-Module cmdlet is part of the [Windows Management Framework 5.0 Preview](http://go.microsoft.com/fwlink/?LinkId=398175)
+
+
 ## From Github
 
 1 - Download the module from the [Github project page](https://github.com/Dalmirog/OctoPosh)
