@@ -23,6 +23,7 @@
 - [[Get-OctopusResourceModel|Get-OctopusResourceModel]]
 - [[Get-OctopusSMTPConfig|Get-OctopusSMTPConfig]]
 - [[Get-OctopusTask|Get-OctopusTask]]
+- [[Get-OctopusVariableSet|Get-OctopusVariableSet]]
 - [[New-OctopusAPIKey|New-OctopusAPIKey]]
 - [[New-OctopusConnection|New-OctopusConnection]]
 - [[New-OctopusResource|New-OctopusResource]]
@@ -35,6 +36,7 @@
 - [[Start-OctopusHealthCheck|Start-OctopusHealthCheck]]
 - [[Start-OctopusRetentionPolicy|Start-OctopusRetentionPolicy]]
 - [[Unblock-OctopusRelease|Unblock-OctopusRelease]]
+- [[Update-OctopusReleaseVariableSet|Update-OctopusReleaseVariableSet]]
 
 **Release Notes**
 - [[Release Notes|Release Notes]]
