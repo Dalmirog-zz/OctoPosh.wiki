@@ -19,7 +19,6 @@
 - [[Get-OctopusMaintenanceMode|Get-OctopusMaintenanceMode]]
 - [[Get-OctopusProject|Get-OctopusProject]]
 - [[Get-OctopusProjectGroup|Get-OctopusProjectGroup]]
-- [[Get-OctopusProjectVariable|Get-OctopusProjectVariable]]
 - [[Get-OctopusRelease|Get-OctopusRelease]]
 - [[Get-OctopusResourceModel|Get-OctopusResourceModel]]
 - [[Get-OctopusSMTPConfig|Get-OctopusSMTPConfig]]
