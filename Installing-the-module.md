@@ -1,11 +1,4 @@
-## Using Chocolatey (recommended)
-
-1 - Get chocolatey. https://chocolatey.org/
-
-2 - Open a Powershell console as Admin and run: 
-`cinst Octoposh -source "http://www.nuget.org/api/v2/"`
-
-## From PowershellGallery
+## From PowershellGallery (recommended)
 
 1 - Run - `Install-Module -Name Octoposh`
 
