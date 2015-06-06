@@ -4,7 +4,7 @@ Most of the examples to create resources on Octopus involve
 - Passing the resource object to `New-OctopusResource`.
 
 ###Project Group
-```
+```Powershell
 #Create a Project Group object
 $ProjectGroup = Get-OctopusResourceModel -Resource ProjectGroup
 
