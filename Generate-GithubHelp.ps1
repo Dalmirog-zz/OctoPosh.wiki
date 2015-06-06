@@ -61,7 +61,7 @@ Process
 
         "###Syntax" | Out-File $OutFile -Append
         $help.syntax | clip.exe ; Get-Clipboard -OutVariable Syntax | Out-Null
-        " `````` `n$($syntax)`n `````` `n" | Out-File $OutFile -Append
+        " ``````Powershell `n$($syntax)`n `````` `n" | Out-File $OutFile -Append
 
         "###Examples" | Out-File $OutFile -Append
         foreach ($example in $help.examples.example){
@@ -69,7 +69,7 @@ Process
 
             "$title`n" | Out-File $OutFile -Append
             "$($example.remarks.text)`n" | Out-File $OutFile -Append
-            " `````` `nPS C:\>$($example.code)`n `````` `n" | Out-File $OutFile -Append
+            " ``````Powershell `nPS C:\>$($example.code)`n `````` `n" | Out-File $OutFile -Append
         }
 
         Write-Verbose "Finished processing: $outfile"

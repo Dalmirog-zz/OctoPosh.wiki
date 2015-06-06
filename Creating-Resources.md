@@ -16,7 +16,7 @@ New-OctopusResource -Resource $ProjectGroup
 ```
 
 ###Project
-```
+```Powershell
 ##Create an instance of a project object
 $Project = Get-OctopusResourceModel -Resource Project
 
@@ -34,7 +34,7 @@ New-OctopusResource -Resource $Project
 ```
 
 ###Environment
-```
+```Powershell
 #Create an instance of an environment Object
 $Environment = Get-OctopusResourceModel
 
@@ -46,8 +46,8 @@ New-OctopusResource -Resource $Environment
 ```
 
 ###NuGet Feed
-*This example adds an external NuGet feed to Octopus*
-```
+*This example adds an external NuGet feed reference to Octopus. It doesnt create NuGet feeds*
+```Powershell
 #Create an instance of an Nuget Feed object
 $Feed = Get-OctopusResourceModel -Resource NugetFeed
 
@@ -60,7 +60,7 @@ $Feed = New-OctopusResource -Resource $Feed
 ```
 
 ###Library Variable Set
-```
+```Powershell
 #Create an instance of a Library Set Object
 $library = Get-OctopusResourceModel -Resource LibraryVariableSet
 
@@ -75,7 +75,7 @@ New-OctopusResource -Resource $library
 *This code snippet doesnt install the tentacle service on the machine. It just adds the machine to an Octopus Environment. If you are trying to [provision machines automatically](http://docs.octopusdeploy.com/display/OD/Automating+Tentacle+installation), then you are already using Tentacle.exe, so perhaps you might rather keep using that to register to machine to an environment*
 
 **Listening Machine**
-```
+```Powershell
 #Create an instance of a Machine Object
 $machine = Get-OctopusResourceModel -Resource Machine
 
@@ -96,6 +96,6 @@ New-OctopusResource -Resource $machine
 ```
 
 **Polling Machine**
-```
+```Powershell
 
 ```
