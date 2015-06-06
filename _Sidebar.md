@@ -3,13 +3,7 @@
 - [[Installing the module|Installing the module]]
 - [[Setting credentials|Setting credentials]]
 
-**Advanced Examples**
-
-- [[Creating Resources|Creating Resources]]
-- [[Modifying Resources|Modifying Resources]]
-- [[Deleting Resources|Deleting Resources]]
-
-**Cmdlets**
+**Cmdlets & Examples**
 
 - [[Block-OctopusRelease|Block-OctopusRelease]]
 - [[Get-OctopusConnectionInfo|Get-OctopusConnectionInfo]]
@@ -39,6 +33,12 @@
 - [[Start-OctopusRetentionPolicy|Start-OctopusRetentionPolicy]]
 - [[Unblock-OctopusRelease|Unblock-OctopusRelease]]
 - [[Update-OctopusReleaseVariableSet|Update-OctopusReleaseVariableSet]]
+
+**Advanced Examples**
+
+- [[Creating Resources|Creating Resources]]
+- [[Modifying Resources|Modifying Resources]]
+- [[Deleting Resources|Deleting Resources]]
 
 **Release Notes**
 - [[Release Notes|Release Notes]]
