@@ -34,3 +34,8 @@ Get-OctopusFeed -Name "MyFeed" | Remove-OctopusResource -wait
 ```
 Get-OctopusVariableSet -LibrarySetName "MyLibrarySet" | Remove-OctopusResource -wait
 ```
+
+###Machine
+```
+Get-OctopusMachine -Name "MySQLDatabase" | Remove-OctopusResource -wait
+```

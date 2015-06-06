@@ -17,7 +17,7 @@ New-OctopusResource -Resource $ProjectGroup
 
 ###Project
 ```
-#Create a project object
+##Create an instance of a project object
 $Project = Get-OctopusResourceModel -Resource Project
 
 #Get ProjectGroup and Lifecycle to use their IDs to create the project
@@ -29,35 +29,73 @@ $Project.name = "MyNewProject"
 $Project.ProjectGroupID = $ProjectGroup.id
 $Project.LifecycleId = $LifeCycle.id
 
-#Create the project
+#Create the resource
 New-OctopusResource -Resource $Project
 ```
 
 ###Environment
 ```
+#Create an instance of an environment Object
 $Environment = Get-OctopusResourceModel
 
+#Add mandatory properties to the object
 $Environment.name = "Staging"
 
+#Create the resource
 New-OctopusResource -Resource $Environment
 ```
 
 ###NuGet Feed
 *This example adds an external NuGet feed to Octopus*
 ```
+#Create an instance of an Nuget Feed object
 $Feed = Get-OctopusResourceModel -Resource NugetFeed
 
+#Add mandatory properties to the object
 $Feed.Name = "MyExternalFeed"
 $Feed.FeedUri = "https://MyFeed.com/Nuget"
 
+#Create the resource
 $Feed = New-OctopusResource -Resource $Feed
 ```
 
-###Library variable set
+###Library Variable Set
 ```
+#Create an instance of a Library Set Object
 $library = Get-OctopusResourceModel -Resource LibraryVariableSet
 
+#Add mandatory properties to the object
 $library.Name = "MyVariableSet"
 
+#Create the Library Set
 New-OctopusResource -Resource $library
+```
+
+###Machines
+*This code snippet doesnt install the tentacle service on the machine. It just adds the machine to an Octopus Environment. If you are trying to [provision machines automatically](http://docs.octopusdeploy.com/display/OD/Automating+Tentacle+installation), then you are already using Tentacle.exe, so perhaps you might rather keep using that to register to machine to an environment*
+
+**Listening Machine**
+```
+#Create an instance of a Machine Object
+$machine = Get-OctopusResourceModel -Resource Machine
+
+#Get Environment to use the ID to create the project
+$environment = Get-OctopusEnvironment -EnvironmentName Production
+
+#Add mandatory properties to the object
+$machine.name = "MyComputer" #Display name of the machine on Octopus
+$machine.Uri = "https://MyURL:PORT/" #URI of the machine.
+$machine.EnvironmentIds.Add($environment.id) #Environment where you want to register the machine
+$machine.Thumbprint = "8A7E6157A34158EDA1B5127CB027B2A267760A4F" #Thumbprint of the machine
+$machine.CommunicationStyle = "TentaclePassive" # Accepted values are "TentaclePassive" (listening) and "TentacleActive" (Polling)
+$machine.Roles.Add("WebServer") #Machine R. Only one Role can be added at a time
+$machine.Roles.Add("SomeOtherRole") #Machine R. Only one Role can be added at a time
+
+New-OctopusResource -Resource $machine
+
+```
+
+**Polling Machine**
+```
+
 ```
