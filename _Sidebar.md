@@ -3,9 +3,11 @@
 - [[Installing the module|Installing the module]]
 - [[Setting credentials|Setting credentials]]
 
-**Advanced**
+**Advanced Examples**
 
-- [[Advanced Examples|Advanced Examples]]
+- [[Creating Resources|Creating Resources]]
+- [[Modifying Resources|Modifying Resources]]
+- [[Deleting Resources|Deleting Resources]]
 
 **Cmdlets**
 
