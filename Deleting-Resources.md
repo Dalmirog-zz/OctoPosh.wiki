@@ -25,7 +25,7 @@ Get-OctopusEnvironment -name "MyEnvironment" | Remove-OctopusResource -wait
 ```
 
 ###NuGet Feed
-*This example removes an external NuGet resource from Octopus. It doesnt delete any packages from the NuGet feed, it just removes the reference from Octopus*
+*This example removes the reference of an external NuGet feed from Octopus. It doesnt delete any packages from the NuGet feed itself*
 ```Powershell
 Get-OctopusFeed -Name "MyFeed" | Remove-OctopusResource -wait
 ```
