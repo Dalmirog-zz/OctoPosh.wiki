@@ -33,6 +33,7 @@
 - [[Start-OctopusRetentionPolicy|Start-OctopusRetentionPolicy]]
 - [[Unblock-OctopusRelease|Unblock-OctopusRelease]]
 - [[Update-OctopusReleaseVariableSet|Update-OctopusReleaseVariableSet]]
+- [[Update-OctopusResource|Update-OctopusResource]]
 
 **Advanced Examples**
 
