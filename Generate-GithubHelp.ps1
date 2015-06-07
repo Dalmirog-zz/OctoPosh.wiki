@@ -22,7 +22,8 @@ Process
 {
     If($SidebarOnly){
                     
-	    foreach($cmdlet in $cmdlets){             
+	    foreach($cmdlet in $cmdlets){ 
+            
             Write-Output "- [[$cmdlet|$Cmdlet]]"  
          
 	    }  
@@ -60,8 +61,11 @@ Process
         }
 
         "###Syntax" | Out-File $OutFile -Append
-        $help.syntax | clip.exe ; Get-Clipboard -OutVariable Syntax | Out-Null
-        " ``````Powershell `n$($syntax)`n `````` `n" | Out-File $OutFile -Append
+        #$help.syntax | clip.exe ; Get-Clipboard -OutVariable Syntax | Out-Null
+        $Syntax = $help.syntax
+        " ``````Powershell" | Out-File $OutFile -Append
+        $syntax | Out-File $OutFile -Append
+        "`````` `n" | Out-File $OutFile -Append
 
         "###Examples" | Out-File $OutFile -Append
         foreach ($example in $help.examples.example){
