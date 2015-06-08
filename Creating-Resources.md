@@ -1,4 +1,4 @@
-Most of the examples to create resources on Octopus involve 
+Most of the examples to create resources using Octoposh involve 
 - Using the `get-OctopusResourceModel` to create a resource object.
 - Adding values to mandatory properties of the object.
 - Passing the resource object to `New-OctopusResource`.
