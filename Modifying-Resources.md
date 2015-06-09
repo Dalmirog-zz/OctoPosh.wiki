@@ -11,14 +11,14 @@ None of the examples below include the `-force` switch to avoid any accidents. I
 ###Machines
 
 Enable/Disable a machine
-```
+```Powershell
 $machine = Get-OctopusMachine -MachineName "SQL_Production" 
 $machine.resource.isdisabled = $true #Set to $False to enable the machine/s
 $machine | Update-OctopusResource
 ```
 
 Enable/Disable all the machines in an environment
-```
+```Powershell
 $machines = Get-OctopusMachine -Environment UAT
 $machines | %{$_.isdisabled = $true} #Set to $False to enable the machine/s
 $machines | update-OctopusResource
