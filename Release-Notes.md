@@ -1,4 +1,6 @@
 Coming soon
+### 0.2.67
+- [77](https://github.com/Dalmirog/OctoPosh/issues/77): Added `Release` parameter to Get-OctopusDeployment
 ### 0.2.66
 - [85](https://github.com/Dalmirog/OctoPosh/issues/85): Added support to update Octopus resources
 
