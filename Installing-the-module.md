@@ -1,6 +1,7 @@
 ## From PowershellGallery (recommended)
 
-1 - Run - `Install-Module -Name Octoposh`
+1 - Run - `Install-Module -Name Octoposh -force`
+2 - Run - `Import-Module Octoposh`
 
 The Install-Module cmdlet is part of the [Windows Management Framework 5.0 Preview](http://go.microsoft.com/fwlink/?LinkId=398175)
 
