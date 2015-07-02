@@ -16,4 +16,4 @@ You might wanna start by reading:
 
 Once you install the module and setup your credentials, you can either use the articles on this wiki to learn the syntax of each cmdlet, or you can run `Get-Help [cmdlet name] -full` from Powershell.
 
-The documentation of this wiki is programatically populated from the cmdlets built-in help. So all the examples and descriptions will always be consistently the same.
+This wiki is programatically populated using the cmdlets built-in help. So all the examples and descriptions will always be identical between the wiki and the cmdlets.
