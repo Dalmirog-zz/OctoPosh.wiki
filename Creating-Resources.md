@@ -96,8 +96,8 @@ $machine.Uri = "https://MyURL:PORT/" #URI of the machine.
 $machine.EnvironmentIds.Add($environment.id) #Environment where you want to register the machine
 $machine.Thumbprint = "8A7E6157A34158EDA1B5127CB027B2A267760A4F" #Thumbprint of the machine
 $machine.CommunicationStyle = "TentaclePassive" # Accepted values are "TentaclePassive" (listening) and "TentacleActive" (Polling)
-$machine.Roles.Add("WebServer") #Machine R. Only one Role can be added at a time
-$machine.Roles.Add("SomeOtherRole") #Machine R. Only one Role can be added at a time
+$machine.Roles.Add("WebServer") #Only one Role can be added at a time
+$machine.Roles.Add("SomeOtherRole") #Only one Role can be added at a time
 
 New-OctopusResource -Resource $machine
 
@@ -116,7 +116,7 @@ $machine.name = "MyComputer" #Display name of the machine on Octopus
 $machine.EnvironmentIds.Add($environment.id) #Environment where you want to register the machine
 $machine.Thumbprint = "8A7E6157A34158EDA1B5127CB027B2A267760A4F" #Thumbprint of the machine
 $machine.CommunicationStyle = "TentacleActive" # Accepted values are "TentaclePassive" (listening) and "TentacleActive" (Polling)
-$machine.Roles.Add("WebServer") #Machine R. Only one Role can be added at a time
+$machine.Roles.Add("WebServer") #Only one Role can be added at a time
 
 New-OctopusResource -Resource $machine
 ```
