@@ -1,4 +1,4 @@
-Variable Sets (both Library's and Project's) can by modified using `Update-OctopusVariableSet` along with `Update-OctopusResource` and a JSON file with variables.
+Variable Sets (both Library's and Project's) can by modified using `Update-OctopusVariableSet` along with a JSON file with variables.
 
 ### Usage
 
@@ -75,6 +75,30 @@ Variable with no scope
     {
       "Name": "VariableName",
       "Value": "Some Value",
+      "Scope": {},
+      "IsSensitive": false,
+      "IsEditable": true,
+      "Prompt": null
+    }
+  ]
+}
+```
+
+Multiple variables with no scope
+```JSON
+{
+ "Variables": [
+    {
+      "Name": "Variable1",
+      "Value": "Value1",
+      "Scope": {},
+      "IsSensitive": false,
+      "IsEditable": true,
+      "Prompt": null
+    },
+    {
+      "Name": "Variable2",
+      "Value": "Value2",
       "Scope": {},
       "IsSensitive": false,
       "IsEditable": true,
@@ -168,4 +192,3 @@ Example: This variable scope on the UI would look like the JSON variable below
     ]
 }
 ```
-
