@@ -34,6 +34,8 @@
 - [[Unblock-OctopusRelease|Unblock-OctopusRelease]]
 - [[Update-OctopusReleaseVariableSet|Update-OctopusReleaseVariableSet]]
 - [[Update-OctopusResource|Update-OctopusResource]]
+- [[Update-OctopusVariableSet|Update-OctopusVariableSet]]
+
 
 **Advanced Examples**
 
