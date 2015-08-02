@@ -40,6 +40,7 @@
 - [[Creating Resources|Creating Resources]]
 - [[Modifying Resources|Modifying Resources]]
 - [[Deleting Resources|Deleting Resources]]
+- [[Modifying Variable Sets|Modifying Variable Sets]]
 
 **Release Notes**
 - [[Release Notes|Release Notes]]
