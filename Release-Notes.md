@@ -1,8 +1,9 @@
+### 0.2.69
+- [127](https://github.com/Dalmirog/OctoPosh/issues/127): Get-OctopusTask is missing states 'Executing' and 'Canceling'
+- [38](https://github.com/Dalmirog/OctoPosh/issues/38): Script to add or modify variable sets
+
 ### 0.2.67
 - [77](https://github.com/Dalmirog/OctoPosh/issues/77): Added `-ReleaseVersion` parameter to Get-OctopusDeployment
 
 ### 0.2.66
 - [85](https://github.com/Dalmirog/OctoPosh/issues/85): Added support to update Octopus resources
-
-### 0.2.63
-### 0.2.50
