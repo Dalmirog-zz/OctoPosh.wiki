@@ -24,5 +24,4 @@ $machines | %{$_.isdisabled = $true} #Set to $False to enable the machine/s
 $machines | update-OctopusResource
 ```
 
-Updating Roles
-https://gist.github.com/Dalmirog/a9a84bc260f40aa445d7
+Updating Roles - https://gist.github.com/Dalmirog/a9a84bc260f40aa445d7
