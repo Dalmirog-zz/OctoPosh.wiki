@@ -42,3 +42,8 @@ Get-OctopusVariableSet -LibrarySetName "MyLibrarySet" | Remove-OctopusResource -
 ```Powershell
 Get-OctopusMachine -Name "MySQLDatabase" | Remove-OctopusResource -wait
 ```
+
+###Lifecycle
+```Powershell
+Get-OctopusLifecycle -name "MyLifecycle" | Remove-OctopusResource -wait
+```
