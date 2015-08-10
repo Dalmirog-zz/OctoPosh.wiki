@@ -1,3 +1,6 @@
+### 0.2.71
+- [133](https://github.com/Dalmirog/OctoPosh/issues/131): Remove-OctopusResource - Add support for lifecycles
+
 ### 0.2.69
 - [127](https://github.com/Dalmirog/OctoPosh/issues/127): Get-OctopusTask is missing states 'Executing' and 'Canceling'
 - [38](https://github.com/Dalmirog/OctoPosh/issues/38): Script to add or modify variable sets
