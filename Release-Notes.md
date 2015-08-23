@@ -1,3 +1,8 @@
+### 0.2.72
+- [132](https://github.com/Dalmirog/OctoPosh/issues/132): New-OctopusResource - Add support for lifecycles
+- [134](https://github.com/Dalmirog/OctoPosh/issues/134): Get-OctopusResourceModel - Add support for lifecycles
+- [135](https://github.com/Dalmirog/OctoPosh/issues/135): Update-OctopusResource - Add support for lifecycles 
+
 ### 0.2.71
 - [133](https://github.com/Dalmirog/OctoPosh/issues/131): Remove-OctopusResource - Add support for lifecycles
 
