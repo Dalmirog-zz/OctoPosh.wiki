@@ -67,7 +67,7 @@ $Feed = New-OctopusResource -Resource $Feed
 ```
 
 ###Library Variable Set
-*This snippet will create an empty Library Variable Set. To add variables to it see [Placeholder](http://assignments.ds106.us/files/2011/12/placeholder.png)*
+*This snippet will create an empty Library Variable Set. To add variables to it see [using Set-OctopusVariableSet](https://github.com/Dalmirog/OctoPosh/wiki/Modifying-Variable-Sets)*
 ```Powershell
 #Create an instance of a Library Set Object
 $library = Get-OctopusResourceModel -Resource LibraryVariableSet
