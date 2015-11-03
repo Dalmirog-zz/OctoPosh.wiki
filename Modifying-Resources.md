@@ -8,23 +8,23 @@ Most of the examples to modify resources using Octoposh involve
 
 None of the examples below include the `-force` switch to avoid any accidents. If you want to avoid getting prompted every time you update a resource, pass the switch `-Force` to `Update-OctopusResource`
 
-###Machines
+##Machines
 
-Enable/Disable a machine
+###Enable/Disable a machine
 ```Powershell
 $machine = Get-OctopusMachine -MachineName "SQL_Production" 
 $machine.resource.isdisabled = $true #Set to $False to enable the machine/s
 $machine | Update-OctopusResource
 ```
 
-Enable/Disable all the machines in an environment
+###Enable/Disable all the machines in an environment
 ```Powershell
 $machines = Get-OctopusMachine -Environment UAT
 $machines | %{$_.isdisabled = $true} #Set to $False to enable the machine/s
 $machines | update-OctopusResource
 ```
 
-Move the machines from one environment to another
+###Move the machines from one environment to another
 ```Powershell
 $Source = "" #Name of the source environment
 $Destination = "" #Name of the Destination environment
@@ -51,7 +51,7 @@ foreach ($machine in $machines){
 }
 ```
 
-Update machine's roles
+###Update machine's roles
 ```Powershell
 #getting the machine
 $machine = Get-OctopusMachine -MachineName "MyMachine" 
