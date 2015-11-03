@@ -2,7 +2,7 @@
 ***
 
 Most of the examples to modify resources using Octoposh involve 
-- Using the `get-Oc octopusX` cmdlet to retrieve the resource you want to modify.
+- Using the `get-Octopus[resource]` cmdlet to retrieve the resource you want to modify.
 - Modifying the properties of the resource object.
 - Passing the resource object to `Update-OctopusResource`.
 
@@ -24,4 +24,57 @@ $machines | %{$_.isdisabled = $true} #Set to $False to enable the machine/s
 $machines | update-OctopusResource
 ```
 
-Updating Roles - https://gist.github.com/Dalmirog/a9a84bc260f40aa445d7
+Move the machines from one environment to another
+```Powershell
+$Source = "" #Name of the source environment
+$Destination = "" #Name of the Destination environment
+
+#Getting Source Environment
+$sourceEnv = Get-OctopusEnvironment -EnvironmentName $Source
+
+#Getting Destination Environment
+$destinationEnv = Get-OctopusEnvironment -EnvironmentName $Destination
+
+#Getting all machines from Source environment
+$machines = Get-OctopusMachine -EnvironmentName $sourceEnv.EnvironmentName
+
+foreach ($machine in $machines){
+    
+    #Removing source environment from Environment IDs of the machine
+    $machine.resource.EnvironmentIds.remove($sourceEnv.id)
+
+    #Adding Destination environment from EnvironmentIds of the machine
+    $machine.resource.EnvironmentIds.Add($destinationEnv.id)
+
+    #Saving changes on the database
+    Update-OctopusResource -Resource $machine.Resource -Force
+}
+```
+
+Update machine's roles
+```Powershell
+#getting the machine
+$machine = Get-OctopusMachine -MachineName "MyMachine" 
+
+#updating the machine's roles
+$machine.resource.roles.add("NewRoleToAdd")
+$machine.resource.roles.Remove("OldRoleToRemove")
+
+#Saving the machine resource on the database
+Update-OctopusResource -Resource $machine.resource
+
+## 2) Updating the roles of a group of machines
+
+#Getting all the machines inside of an Environment
+$EnvMachines = Get-OctopusMachine -EnvironmentName Development
+
+#Looping through all the machines and changing their roles
+foreach ($machine in $EnvMachines){
+    
+    $machine.resource.roles.add("NewRoleToAdd") #adding a role
+    $machine.resource.roles.Remove("OldRoleToRemove") #removing a role
+}
+
+#updating all machines at once
+Update-OctopusResource -Resource $EnvMachines.resource -Force
+```
