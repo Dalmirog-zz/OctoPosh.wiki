@@ -35,8 +35,13 @@ $sourceEnv = Get-OctopusEnvironment -EnvironmentName $Source
 #Getting Destination Environment
 $destinationEnv = Get-OctopusEnvironment -EnvironmentName $Destination
 
+#Getting ONLY 1 machine to migrate. If you want to migrate all the machines on the environment, comment this line and uncomment the one below
+$machines = Get-OctopusMachine -Machinename "MyMachine"
+
 #Getting all machines from Source environment
-$machines = Get-OctopusMachine -EnvironmentName $sourceEnv.EnvironmentName
+#$machines = Get-OctopusMachine -EnvironmentName $sourceEnv.EnvironmentName
+
+
 
 foreach ($machine in $machines){
     
