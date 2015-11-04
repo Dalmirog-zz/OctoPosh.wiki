@@ -27,7 +27,7 @@ $machines | update-OctopusResource
 ###Add machine to an environment
 ```Powershell
 #Getting Source Environment
-$Environment = Get-OctopusEnvironment -EnvironmentName $Source
+$Environment = Get-OctopusEnvironment -EnvironmentName "MYEnvironment"
 
 #Getting the machine
 $machine = Get-OctopusMachine -Machinename "MyMachine"
