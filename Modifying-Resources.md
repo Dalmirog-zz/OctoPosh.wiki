@@ -24,6 +24,21 @@ $machines | %{$_.isdisabled = $true} #Set to $False to enable the machine/s
 $machines | update-OctopusResource
 ```
 
+###Add machine to an environment
+```Powershell
+#Getting Source Environment
+$Environment = Get-OctopusEnvironment -EnvironmentName $Source
+
+#Getting the machine
+$machine = Get-OctopusMachine -Machinename "MyMachine"
+
+#Adding environment to machine
+$machine.resource.EnvironmentIds.Add($Environment.id)
+
+#Saving changes on the database
+Update-OctopusResource -Resource $machine.Resource -Force
+```
+
 ###Move the machines from one environment to another
 ```Powershell
 $Source = "" #Name of the source environment
