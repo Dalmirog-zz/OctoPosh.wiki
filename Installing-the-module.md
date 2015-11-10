@@ -28,6 +28,8 @@ Import-Module Octoposh
 
 ![](http://s6.postimg.org/5q1co9729/folder.jpg)
 
-5 - Open a powershell console and run ```Get-command -module OctoPosh``` to list all the module's cmdlets
+5 - Open a Powershell console as administrator and run ```Import-Module Octoposh```
+
+6 - From the same console run ```Get-command -module OctoPosh``` to list all the module's cmdlets
 
 ![](http://s6.postimg.org/ssrvnf8jl/powershell.jpg)
