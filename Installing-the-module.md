@@ -11,6 +11,10 @@ The `Install-Module` cmdlet is part of the [Windows Management Framework 5.0 Pre
 Import-Module Octoposh
 ```
 
+3 - From the same console run ```Get-command -module OctoPosh``` to list all the module's cmdlets
+
+![](http://s6.postimg.org/ssrvnf8jl/powershell.jpg)
+
 ## From Github
 
 1 - Download the module from the [Github project page](https://github.com/Dalmirog/OctoPosh)
