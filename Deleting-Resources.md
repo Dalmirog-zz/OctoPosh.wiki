@@ -9,41 +9,41 @@ None of the examples below include the `-force` switch to avoid any accidents. I
 
 ###Project Group
 ```Powershell
-Get-OctopusProjectGroup -name "MyProjectGroup" | Remove-OctopusResource -wait
+Get-OctopusProjectGroup -name "MyProjectGroup" | Remove-OctopusResource
 ```
 
 ###Project
 Delete one project
 ```Powershell
-Get-OctopusProject -name "MyProject" | Remove-OctopusResource -wait
+Get-OctopusProject -name "MyProject" | Remove-OctopusResource
 ```
 Delete all the projects inside a ProjectGroup
 ```Powershell
-Get-OctopusProjectGroup -name "MyProjectGroup" | Get-OctopusProject | Remove-OctopusResource -wait
+Get-OctopusProjectGroup -name "MyProjectGroup" | Get-OctopusProject | Remove-OctopusResource
 ```
 
 ###Environment
 ```Powershell
-Get-OctopusEnvironment -name "MyEnvironment" | Remove-OctopusResource -wait
+Get-OctopusEnvironment -name "MyEnvironment" | Remove-OctopusResource
 ```
 
 ###NuGet Feed
 *This example removes the reference of an external NuGet feed from Octopus. It doesnt delete any packages from the NuGet feed itself*
 ```Powershell
-Get-OctopusFeed -Name "MyFeed" | Remove-OctopusResource -wait
+Get-OctopusFeed -Name "MyFeed" | Remove-OctopusResource
 ```
 
 ###Library variable set
 ```Powershell
-Get-OctopusVariableSet -LibrarySetName "MyLibrarySet" | Remove-OctopusResource -wait
+Get-OctopusVariableSet -LibrarySetName "MyLibrarySet" | Remove-OctopusResource
 ```
 
 ###Machine
 ```Powershell
-Get-OctopusMachine -Name "MySQLDatabase" | Remove-OctopusResource -wait
+Get-OctopusMachine -Name "MySQLDatabase" | Remove-OctopusResource
 ```
 
 ###Lifecycle
 ```Powershell
-Get-OctopusLifecycle -name "MyLifecycle" | Remove-OctopusResource -wait
+Get-OctopusLifecycle -name "MyLifecycle" | Remove-OctopusResource
 ```
