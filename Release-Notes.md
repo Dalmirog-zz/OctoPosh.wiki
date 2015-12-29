@@ -1,3 +1,9 @@
+### 0.3.5
+- [148](https://github.com/Dalmirog/OctoPosh/issues/148): 3.0 support
+- [147](https://github.com/Dalmirog/OctoPosh/issues/147): Add cmdlet to update calamari
+- [142](https://github.com/Dalmirog/OctoPosh/issues/142): Get-OctopusEnvironment no longer returns all environments if -Environment -eq ""
+- [65](https://github.com/Dalmirog/OctoPosh/issues/65): Add "Release version" filter for `get-octopusdeployment`
+
 ### 0.2.72
 - [132](https://github.com/Dalmirog/OctoPosh/issues/132): New-OctopusResource - Add support for lifecycles
 - [134](https://github.com/Dalmirog/OctoPosh/issues/134): Get-OctopusResourceModel - Add support for lifecycles
