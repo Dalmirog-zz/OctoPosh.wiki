@@ -98,3 +98,31 @@ foreach ($machine in $EnvMachines){
 #updating all machines at once
 Update-OctopusResource -Resource $EnvMachines.resource -Force
 ```
+
+##Variable Sets
+
+###Put all a Project's variables into a New Library Variable Set
+```Powershell
+$NewLibraryVariableSetName = "MyNewVariableSet" #Name of the new Library Variable Set
+$SourceProject = "MyProject" #Name of the project where you want to take the variables from
+
+#Get the Project Variable Set
+$ProjectVariableSet = Get-OctopusVariableSet -Projectname $SourceProject
+
+#Create an instance of a LibraryVariableSet Object
+$NewLibraryVariableSetObject = Get-OctopusResourceModel -Resource LibraryVariableSet
+
+#Name the set object
+$NewLibraryVariableSetObject.Name = $NewLibraryVariableSetName
+
+#Save the set to the Octopus Database
+New-OctopusResource -Resource $NewVariableSet
+
+#Get the new variable set from the Octopus Database
+$NewLibraryVariableSet = Get-OctopusVariableSet -LibrarySetName $NewLibraryVariableSetName
+
+#Set the variables of the Variable Set to be == to the variables of the Project Variable Set.
+$NewLibraryVariableSet.Resource.Variables = $ProjectVariableSet.Resource.Variables
+
+#Save the changes to the new variable set on the Database
+Update-OctopusResource -Resource $NewLibraryVariableSet.Resource -Force```
