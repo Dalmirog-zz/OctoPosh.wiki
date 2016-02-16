@@ -130,11 +130,14 @@ Update-OctopusResource -Resource $NewLibraryVariableSet.Resource -Force
 
 ###Append all of a Project's variables into an already existing Library Variable Set
 ```Powershell
-$LibraryVariableSetName = "MyNewVariableSet" #Name of the new Library Variable Set
-$SourceProject = "Variables" #Name of the project where you want to take the variables from
+#Name of the libraty variable set where you want to put the variables on
+$LibraryVariableSetName = "" 
+
+#Name of the project where you want to take the variables from
+$SourceProjectName = "" 
 
 #Get the Project Variable Set
-$ProjectVariableSet = Get-OctopusVariableSet -Projectname $SourceProject
+$ProjectVariableSet = Get-OctopusVariableSet -Projectname $SourceProjectName
 
 #Get the new variable set from the Octopus Database
 $LibraryVariableSet = Get-OctopusVariableSet -LibrarySetName $LibraryVariableSetName
