@@ -101,7 +101,7 @@ Update-OctopusResource -Resource $EnvMachines.resource -Force
 
 ##Variable Sets
 
-###Put all a Project's variables into a New Library Variable Set
+###Put all of a (single) Project's variables into a New Library Variable Set
 ```Powershell
 $NewLibraryVariableSetName = "MyNewVariableSet" #Name of the new Library Variable Set
 $SourceProject = "MyProject" #Name of the project where you want to take the variables from
@@ -125,4 +125,25 @@ $NewLibraryVariableSet = Get-OctopusVariableSet -LibrarySetName $NewLibraryVaria
 $NewLibraryVariableSet.Resource.Variables = $ProjectVariableSet.Resource.Variables
 
 #Save the changes to the new variable set on the Database
-Update-OctopusResource -Resource $NewLibraryVariableSet.Resource -Force```
+Update-OctopusResource -Resource $NewLibraryVariableSet.Resource -Force
+```
+
+###Append all of a Project's variables into an already existing Library Variable Set
+```Powershell
+$LibraryVariableSetName = "MyNewVariableSet" #Name of the new Library Variable Set
+$SourceProject = "Variables" #Name of the project where you want to take the variables from
+
+#Get the Project Variable Set
+$ProjectVariableSet = Get-OctopusVariableSet -Projectname $SourceProject
+
+#Get the new variable set from the Octopus Database
+$LibraryVariableSet = Get-OctopusVariableSet -LibrarySetName $LibraryVariableSetName
+
+#Set the variables of the Variable Set to be == to the variables of the Project Variable Set.
+
+foreach($variable in $ProjectVariableSet.Resource.Variables){
+    $LibraryVariableSet.Resource.Variables.Add($variable)
+}
+#Save the changes to the new variable set on the Database
+Update-OctopusResource -Resource $LibraryVariableSet.Resource -Force
+```
