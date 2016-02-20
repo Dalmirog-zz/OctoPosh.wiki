@@ -92,7 +92,7 @@ $environment = Get-OctopusEnvironment -EnvironmentName Production
 
 #Add mandatory properties to the object
 $machine.name = "MyComputer" #Display name of the machine on Octopus
-$machine.EnvironmentIds.Add($environment.id) #Environment where you want to register the machine
+$machine.EnvironmentIds.Add($environment.id) #Environment where you want to register the machine. If you want to add another Environment, copy this line one more time.
 $machine.Roles.Add("WebServer") #Only one Role can be added at a time
 $machine.Roles.Add("SomeOtherRole") #Only one Role can be added at a time
 
