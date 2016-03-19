@@ -17,6 +17,18 @@ Param
 Begin
 {    
     $cmdlets = Get-Command -Module $Module | select -ExpandProperty Name
+    
+    #Function to get the cmdlets formatted to add them to the Github wiki index
+    function Get-WikiCmdlets{ 
+         
+        $cmdlets = Get-Command -Module Octoposh
+        $list = @()
+        foreach($cmdlet in $cmdlets.Name){             
+            Write-Output "- [[$cmdlet|$Cmdlet]]"
+            $list += "- [[$cmdlet|$Cmdlet]]"        
+        }
+    }
+
 }
 Process
 {
@@ -83,6 +95,6 @@ Process
 }
 End
 {
-        
+        Get-WikiCmdlets | clip
 }
 
