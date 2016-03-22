@@ -1,3 +1,6 @@
+### 0.4.6
+[coming soon]
+
 ### 0.3.5
 - [148](https://github.com/Dalmirog/OctoPosh/issues/148): 3.0 support
 - [147](https://github.com/Dalmirog/OctoPosh/issues/147): Add cmdlet to update calamari
