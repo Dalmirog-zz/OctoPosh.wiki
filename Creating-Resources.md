@@ -43,7 +43,7 @@ New-OctopusResource -Resource $Project
 ###Environment
 ```Powershell
 #Create an instance of an environment Object
-$Environment = Get-OctopusResourceModel
+$Environment = Get-OctopusResourceModel -Resource Environment
 
 #Add mandatory properties to the object
 $Environment.name = "Staging"
