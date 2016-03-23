@@ -138,11 +138,94 @@ $newUser.IsService = $false #Set $true if you are trying to create a service acc
 New-OctopusResource -Resource $newUser
 ```
 
-###Users
+###Teams
 
 **Creating a team with 1 role and scoped to 1 Project, 1 Environment, 1 User and 1 Active Directory group**
 
-*Teams involve LOTS of pieces, so make sure to take a deep breath before digging into this example*
+*Teams involve LOTS of moving pieces, so make sure to take a deep breath before digging into this example*
 ```
+#Get environments that you'll use as scope for the team
+$environments = Get-OctopusEnvironment -EnvironmentName "" -ResourceOnly
 
+#Get projects that you'll use as scope for the team
+$projects = Get-OctopusProject -ProjectName "" -ResourceOnly
+
+#Get Octopus Users that will be members of this team
+$users = Get-OctopusUser -UserName ""
+
+#Create team object
+$teamObj = Get-OctopusResourceModel -Resource Team
+
+#Get user role that will be asigned to the team
+
+#$userRoles = Get-OctopusUserRole -UserRoleName "System Administrator","Project Lead"
+
+##Workaround for https://github.com/Dalmirog/OctoPosh/issues/170
+$c = New-OctopusConnection
+
+$UserRoleNames = ("System administrator","Project Lead") #Name of the roles you want to add
+
+$AllUserRoles = (Invoke-WebRequest $env:OctopusURL/api/userroles/all -Headers $c.header).content | ConvertFrom-Json
+
+$UserRoles = $AllUserRoles | ?{$_.name -in $UserRoleNames}
+##End workaround
+
+##Active Directory Group##
+<#
+On this section you'll need to use the cmdlet Get-ADGroup to get information about the AD group straight from Active Directory.
+This cmdlet is part of the ActiveDirectory Powershell module. More info on how to get it on the link below:
+
+https://4sysops.com/archives/how-to-install-the-powershell-active-directory-module/
+
+Needles to say, the machine running the AD cmdlets needs to be on the domain.
+
+#>
+
+$filter = 'Name -eq "MyGroupName"' #Where "MyGroupName" is the name of the AD group. 
+
+$groups = Get-ADGroup -Filter $filter #If you'd like to learn more about the Get-ADGroup cmdlet and how it works (for example to grab more than 1 group at a time), check the MS documentation: https://technet.microsoft.com/en-us/library/ee617196.aspx
+
+##Adding all AD groups found on the line above to the team object.
+If($groups){
+    foreach ($group in $groups){
+        $nri = New-Object Octopus.Platform.Model.NamedReferenceItem
+
+        $nri.DisplayName = $group.Name
+        $nri.Id = $group.SID
+
+        $teamObj.ExternalSecurityGroups.Add($nri)
+    }
+}
+###End Active Directory Group###
+
+##Collection Workaround##
+<#
+Users,Environments, UserRoles and Projects need to be inside of a collection to be attached to the Team Object.
+
+The below workaround makes sure that this example will work, regardless of the amount of Users(etc) that are gathered above.
+
+Try not to touch this part unless you know what you are doing.
+#>
+$userRoleIds = New-Object 'System.Collections.Generic.List[System.String]'
+$userRoles | %{$userRoleIds.Add($_.id)}
+
+$environmentIds = New-Object 'System.Collections.Generic.List[System.String]'
+$environments | %{$EnvironmentIds.Add($_.id)}
+
+$projectIds = New-Object 'System.Collections.Generic.List[System.String]'
+$projects | %{$projectIds.Add($_.id)}
+
+$userIds = New-Object 'System.Collections.Generic.List[System.String]'
+$users | %{$UserIds.Add($_.id)}
+##End Collection Workaround
+
+#Adding properties to team object using all the data gathered so far.
+$teamObj.Name = "MyTeam" #Name of the team
+$teamObj.UserRoleIds = $userRoleIds
+$teamObj.EnvironmentIds = $environmentIds
+$teamObj.ProjectIds = $projectIds
+$teamObj.MemberUserIds = $userIds
+
+#(finally) creating the team!
+New-OctopusResource -Resource $teamObj
 ```
