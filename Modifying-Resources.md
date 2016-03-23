@@ -150,3 +150,25 @@ foreach($variable in $ProjectVariableSet.Resource.Variables){
 #Save the changes to the new variable set on the Database
 Update-OctopusResource -Resource $LibraryVariableSet.Resource -Force
 ```
+
+##Teams
+
+###Add a user to a team
+```Powershell
+$user = Get-OctopusUser -UserName "MyUserToAdd"
+$team = Get-OctopusTeam -TeamName "MyTeam"
+
+$team.MemberUserIds.Add($user.id)
+
+Update-OctopusResource -Resource $team
+```
+
+##Users
+
+###Change a user display name
+```Powershell
+$user = Get-OctopusUser -UserName "MyUsername"
+$user.DisplayName = "NewUserDisplayName"
+
+Update-OctopusResource -Resource $user
+```
