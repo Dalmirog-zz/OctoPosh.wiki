@@ -5,7 +5,7 @@
 - [166](https://github.com/Dalmirog/OctoPosh/issues/166): Updated Octopus.client to 3.3
 - [164](https://github.com/Dalmirog/OctoPosh/issues/164): Added cmdlet to get User Roles
 - [163](https://github.com/Dalmirog/OctoPosh/issues/163): Added CRUD support for Octopus Users ([Create](https://github.com/Dalmirog/OctoPosh/wiki/Creating-Resources#users),[Read](https://github.com/Dalmirog/OctoPosh/wiki/Get-OctopusUser),[Update](https://github.com/Dalmirog/OctoPosh/wiki/Modifying-Resources#users),[Delete](https://github.com/Dalmirog/OctoPosh/wiki/Deleting-Resources#users))
-- [162](https://github.com/Dalmirog/OctoPosh/issues/162): Added CRUD support for Octopus Teams
+- [162](https://github.com/Dalmirog/OctoPosh/issues/162): Added CRUD support for Octopus Teams ([Create](https://github.com/Dalmirog/OctoPosh/wiki/Creating-Resources#teams),[Read](https://github.com/Dalmirog/OctoPosh/wiki/Get-OctopusTeam),[Update](https://github.com/Dalmirog/OctoPosh/wiki/Modifying-Resources#teams),[Delete](https://github.com/Dalmirog/OctoPosh/wiki/Deleting-Resources#teams))
 
 ### 0.3.5
 - [148](https://github.com/Dalmirog/OctoPosh/issues/148): 3.0 support
