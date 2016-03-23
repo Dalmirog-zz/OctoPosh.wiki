@@ -10,7 +10,7 @@ Most of the examples to create resources using Octoposh involve
 None of the examples below include the `-force` switch to avoid any accidents. If you want to avoid getting prompted every time you create a resource, pass the switch `-Force` to `Create-OctopusResource`
 
 
-###Project Group
+###Project Groups
 ```Powershell
 #Create a Project Group object
 $ProjectGroup = Get-OctopusResourceModel -Resource ProjectGroup
@@ -22,7 +22,7 @@ $ProjectGroup.Name = "MyProjectGroup"
 New-OctopusResource -Resource $ProjectGroup
 ```
 
-###Project
+###Projects
 ```Powershell
 ##Create an instance of a project object
 $Project = Get-OctopusResourceModel -Resource Project
@@ -40,7 +40,7 @@ $Project.LifecycleId = $LifeCycle.id
 New-OctopusResource -Resource $Project
 ```
 
-###Environment
+###Environments
 ```Powershell
 #Create an instance of an environment Object
 $Environment = Get-OctopusResourceModel -Resource Environment
@@ -52,7 +52,7 @@ $Environment.name = "Staging"
 New-OctopusResource -Resource $Environment
 ```
 
-###NuGet Feed
+###NuGet Feeds
 *This example adds an external NuGet feed reference to Octopus. It doesnt create NuGet feeds*
 ```Powershell
 #Create an instance of an Nuget Feed object
@@ -66,7 +66,7 @@ $Feed.FeedUri = "https://MyFeed.com/Nuget"
 $Feed = New-OctopusResource -Resource $Feed
 ```
 
-###Library Variable Set
+###Library Variable Sets
 *This snippet will create an empty Library Variable Set. To add variables to it see [using Update-OctopusVariableSet](https://github.com/Dalmirog/OctoPosh/wiki/Modifying-Variable-Sets)*
 ```Powershell
 #Create an instance of a Library Set Object
@@ -102,4 +102,38 @@ $machine.Endpoint.Uri = "https://MyURL:PORT/" #URI of the machine.
 $machine.Endpoint.Thumbprint = "8A7E6157A34158EDA1B5127CB027B2A267760A4F" #Thumbprint of the machine
 
 New-OctopusResource -Resource $machine
+```
+
+###Users
+
+**Create an Octopus user while the Octopus server is in Username/Password authentication mode**
+```Powershell
+#Create an instance of a User object
+$newUser = Get-OctopusResourceModel -Resource User
+
+#Add user properties
+$newUser.Username = "" #Username
+$newUser.Password = "" #Password
+$newUser.DisplayName = "" #Display name. Try to make it match "Username" for consistency
+$newUser.EmailAddress = "" #Email associated with user
+$newUser.IsActive = $true # Set as false if you want the user to be disabled as soon as you create it 
+$newUser.IsService = $false #Set $true if you are trying to create a service account
+
+#Create the user
+New-OctopusResource -Resource $newUser
+```
+
+**Create an Octopus user while the Octopus server is in Domain (Active Directory) authentication mode**
+
+*Keep in mind that the user must exist on your domain before you do this. This won't create a user in your Active directory, but a user in Octopus mapped to your Active Directory user, which is what happens when a user logs into Octopus using AD for the first time*
+```Powershell
+$newUser = Get-OctopusResourceModel -Resource User
+
+$newUser.Username = "" #Must match AD username. If your user is Domain\John.Doe, put "John.Doe" on this field.
+$newUser.DisplayName = "" #Try to make it match "Username" for consistency.
+$newUser.EmailAddress = "" #Email asociated with user
+$newUser.IsActive = $true # Set as false if you want the user to be disabled as soon as you create it 
+$newUser.IsService = $false #Set $true if you are trying to create a service account
+
+New-OctopusResource -Resource $newUser
 ```
