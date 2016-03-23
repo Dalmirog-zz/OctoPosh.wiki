@@ -49,11 +49,11 @@ Get-OctopusLifecycle -name "MyLifecycle" | Remove-OctopusResource
 ```
 
 ###Users
-```
+```#Powershell
 Get-OctopusUser -name "MyUser" | Remove-OctopusResource
 ```
 
 ###Teams
-```
+```Powershell
 Get-OctopusTeam -name "MyTeam" | Remove-OctopusResource
 ```
