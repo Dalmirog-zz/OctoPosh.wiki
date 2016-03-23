@@ -1,5 +1,11 @@
 ### 0.4.6
-[coming soon]
+
+**Breaking change:** Due to changes in the Octopus API, the Octopus client that the Octoposh module uses had to be updated to [3.3](https://www.nuget.org/packages/Octopus.Client/). This means that to use Octoposh `0.4.6` you'll need to have your Octopus server in 3.3.x.
+
+- [166](https://github.com/Dalmirog/OctoPosh/issues/166): Updated Octopus.client to 3.3
+- [164](https://github.com/Dalmirog/OctoPosh/issues/164): Added cmdlet to get User Roles
+- [163](https://github.com/Dalmirog/OctoPosh/issues/163): Added CRUD support for Octopus Users ([Create](https://github.com/Dalmirog/OctoPosh/wiki/Creating-Resources#users),[Read](https://github.com/Dalmirog/OctoPosh/wiki/Get-OctopusUser),[Update](https://github.com/Dalmirog/OctoPosh/wiki/Modifying-Resources#users),[Delete](https://github.com/Dalmirog/OctoPosh/wiki/Deleting-Resources#users))
+- [162](https://github.com/Dalmirog/OctoPosh/issues/162): Added CRUD support for Octopus Teams
 
 ### 0.3.5
 - [148](https://github.com/Dalmirog/OctoPosh/issues/148): 3.0 support
