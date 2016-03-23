@@ -143,7 +143,7 @@ New-OctopusResource -Resource $newUser
 **Creating a team with 1 role and scoped to 1 Project, 1 Environment, 1 User and 1 Active Directory group**
 
 *Teams involve LOTS of moving pieces, so make sure to take a deep breath before digging into this example*
-```
+```Powershell
 #Get environments that you'll use as scope for the team
 $environments = Get-OctopusEnvironment -EnvironmentName "" -ResourceOnly
 
