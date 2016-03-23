@@ -1,6 +1,6 @@
 ### 0.4.6
 
-**Breaking change:** Due to changes in the Octopus API, the Octopus client that the Octoposh module uses had to be updated to [3.3](https://www.nuget.org/packages/Octopus.Client/). This means that to use Octoposh `0.4.6` you'll need to have your Octopus server in 3.3.x.
+**Breaking change:** Due to [changes in the Octopus API](http://docs.octopusdeploy.com/display/OD/Sensitive+Properties+API+Changes+in+Release+3.3), the Octopus client that the Octoposh module uses had to be updated to [3.3](https://www.nuget.org/packages/Octopus.Client/). This means that to use Octoposh `0.4.6` you'll need to have your Octopus server in 3.3.x.
 
 - [166](https://github.com/Dalmirog/OctoPosh/issues/166): Updated Octopus.client to 3.3
 - [164](https://github.com/Dalmirog/OctoPosh/issues/164): Added cmdlet to get User Roles ([Wiki](https://github.com/Dalmirog/OctoPosh/wiki/Get-OctopusUserRole))
