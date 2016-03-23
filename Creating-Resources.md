@@ -137,3 +137,12 @@ $newUser.IsService = $false #Set $true if you are trying to create a service acc
 
 New-OctopusResource -Resource $newUser
 ```
+
+###Users
+
+**Creating a team with 1 role and scoped to 1 Project, 1 Environment, 1 User and 1 Active Directory group**
+
+*Teams involve LOTS of pieces, so make sure to take a deep breath before digging into this example*
+```
+
+```
