@@ -7,12 +7,12 @@ Most of the examples to delete resources on using Octoposh involve
 
 None of the examples below include the `-force` switch to avoid any accidents. If you want to avoid getting prompted every time you delete a resource, pass the switch `-Force` to `Remove-OctopusResource`
 
-###Project Group
+###Project Groups
 ```Powershell
 Get-OctopusProjectGroup -name "MyProjectGroup" | Remove-OctopusResource
 ```
 
-###Project
+###Projects
 Delete one project
 ```Powershell
 Get-OctopusProject -name "MyProject" | Remove-OctopusResource
@@ -22,28 +22,38 @@ Delete all the projects inside a ProjectGroup
 Get-OctopusProjectGroup -name "MyProjectGroup" | Get-OctopusProject | Remove-OctopusResource
 ```
 
-###Environment
+###Environments
 ```Powershell
 Get-OctopusEnvironment -name "MyEnvironment" | Remove-OctopusResource
 ```
 
-###NuGet Feed
+###NuGet Feeds
 *This example removes the reference of an external NuGet feed from Octopus. It doesnt delete any packages from the NuGet feed itself*
 ```Powershell
 Get-OctopusFeed -Name "MyFeed" | Remove-OctopusResource
 ```
 
-###Library variable set
+###Library variable sets
 ```Powershell
 Get-OctopusVariableSet -LibrarySetName "MyLibrarySet" | Remove-OctopusResource
 ```
 
-###Machine
+###Machines
 ```Powershell
 Get-OctopusMachine -Name "MySQLDatabase" | Remove-OctopusResource
 ```
 
-###Lifecycle
+###Lifecycles
 ```Powershell
 Get-OctopusLifecycle -name "MyLifecycle" | Remove-OctopusResource
+```
+
+###Users
+```
+Get-OctopusUser -name "MyUser" | Remove-OctopusResource
+```
+
+###Teams
+```
+Get-OctopusTeam -name "MyTeam" | Remove-OctopusResource
 ```
