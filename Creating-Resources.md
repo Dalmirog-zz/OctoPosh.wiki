@@ -157,18 +157,7 @@ $users = Get-OctopusUser -UserName ""
 $teamObj = Get-OctopusResourceModel -Resource Team
 
 #Get user role that will be asigned to the team
-
-#$userRoles = Get-OctopusUserRole -UserRoleName "System Administrator","Project Lead"
-
-##Workaround for https://github.com/Dalmirog/OctoPosh/issues/170
-$c = New-OctopusConnection
-
-$UserRoleNames = ("System administrator","Project Lead") #Name of the roles you want to add
-
-$AllUserRoles = (Invoke-WebRequest $env:OctopusURL/api/userroles/all -Headers $c.header).content | ConvertFrom-Json
-
-$UserRoles = $AllUserRoles | ?{$_.name -in $UserRoleNames}
-##End workaround
+$userRoles = Get-OctopusUserRole -UserRoleName "Project Contributor","environment manager"
 
 ##Active Directory Group##
 <#
