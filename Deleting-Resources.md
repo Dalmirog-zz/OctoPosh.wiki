@@ -50,10 +50,12 @@ Get-OctopusLifecycle -name "MyLifecycle" | Remove-OctopusResource
 
 ###Users
 ```#Powershell
-Get-OctopusUser -name "MyUser" | Remove-OctopusResource
+$user = Get-OctopusUser -name "MyUser" 
+Remove-OctopusResource -resource $user
 ```
 
 ###Teams
 ```Powershell
-Get-OctopusTeam -name "MyTeam" | Remove-OctopusResource
+$team = Get-OctopusTeam -name "MyTeam" 
+Remove-OctopusResource - resource $team
 ```
