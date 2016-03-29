@@ -5,9 +5,15 @@
 - Export/Import issues. At this point I'm not even sure if/when to recommend `Octo.exe` or `Octopus Manager`. https://github.com/OctopusDeploy/Issues/issues/2361
 
 ###Couldn't find a ticket for these
-- Show available "things" for current instance. Also come up with an enterprisy name for these OctoThings 
+- Show available "things" for current instance. Also come up with an enterprisy name for these OctoThings. http://help.octopusdeploy.com/discussions/questions/7574-licences-limit
 - A way to exclude machines from deployment https://octopusdeploy.uservoice.com/forums/170787-general/suggestions/6503490-provide-an-option-to-exclude-machines-from-deploy
-- A variable that holds the Package's Release notes
+- A variable that holds the Package's Release notes. I've seen this request a lot in email-related tickets.
+
+###ASP.NET Core stuff
+- https://github.com/OctopusDeploy/Issues/issues/2422 - Web.deploy 3.6
+- Ability to deploy somewhere below wwwroot in azure. Lots of tickets about this one.
+- https://octopusdeploy.slack.com/archives/team-awesome/p1458885340000002 JSON replace feature **needs** to be able to support collections and Integers. 
+- https://github.com/OctopusDeploy/Issues/issues/2443 - Support for "No Managed code"
 
 ###I like them
 - https://github.com/OctopusDeploy/Issues/issues/2300 - Consistent variable for installdirpath [Octopus.Action.Package.InstallationDirectoryPath]
@@ -19,6 +25,3 @@
 - https://github.com/OctopusDeploy/Issues/issues/2347 - Markdown for Package release notes
 
 - https://github.com/OctopusDeploy/Issues/issues/2371 - Octo.exe delete-release channel param
-
-
-Variable for package release notes?
