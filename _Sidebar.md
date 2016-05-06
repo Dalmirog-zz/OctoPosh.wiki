@@ -41,13 +41,15 @@
 - [[Update-OctopusResource|Update-OctopusResource]]
 - [[Update-OctopusVariableSet|Update-OctopusVariableSet]]
 
-
 **Advanced Examples**
 
 - [[Creating Resources|Creating Resources]]
 - [[Modifying Resources|Modifying Resources]]
 - [[Deleting Resources|Deleting Resources]]
 - [[Modifying Variable Sets|Modifying Variable Sets]]
+
+**Real Life Scenarios**
+- [[Scenarios | Scenarios]]
 
 **Release Notes**
 - [[Release Notes|Release Notes]]
