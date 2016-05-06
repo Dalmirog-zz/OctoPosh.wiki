@@ -15,3 +15,5 @@ $OfflineMachines = Get-OctopusMachine -ResourceOnly | ?{$_.Status -eq "Offline"}
 
 Remove-OctopusResource -Resource $OfflineMachines #add -Force to avoid being prompted for each target
 ```
+
+*Pro tip: Before running the `Remove-OctopusResource` line, take a look at the content of $OfflineMAchines to make sure it has ONLY the machines you want to delete*
