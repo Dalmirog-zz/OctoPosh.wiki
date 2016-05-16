@@ -84,22 +84,37 @@ New-OctopusResource -Resource $library
 
 **Listening Machine**
 ```Powershell
+##CONFIG
+
+$machineDisplayName = "MyTentacleName" #Name that the Tentacle will have in Octopus
+$MachineRoles = "WebServer","SomeOtherRole"#Roles of the Tentacle
+$machineHostname = "MYMachineName" #hostname of the Tentacle you want to add. This can either be the ComputerName of the IP address of the Tentacle machine.
+$machineEnvironments = "Development","Staging" #Environment where this machine will be registered
+
+
+##PROCESS
 #Create an instance of a Machine Object
 $machine = Get-OctopusResourceModel -Resource Machine
 
 #Get Environment to use the ID to create the project
-$environment = Get-OctopusEnvironment -EnvironmentName Production
+$environments = Get-OctopusEnvironment -EnvironmentName $machineEnvironments -ResourceOnly
 
 #Add mandatory properties to the object
-$machine.name = "MyComputer" #Display name of the machine on Octopus
-$machine.EnvironmentIds.Add($environment.id) #Environment where you want to register the machine. If you want to add another Environment, copy this line one more time.
-$machine.Roles.Add("WebServer") #Only one Role can be added at a time
-$machine.Roles.Add("SomeOtherRole") #Only one Role can be added at a time
+$machine.name = $machineDisplayName #Display name of the machine on Octopus
+
+foreach($environment in $environments){
+    $machine.EnvironmentIds.Add($environment.id)
+}
+foreach ($role in $MachineRoles){
+    $machine.Roles.Add($role)    
+}
+#Use the Discover API to get the machine thumbprint.
+$discover = (Invoke-WebRequest "$env:OctopusURL/api/machines/discover?host=$machineHostname&type=TentaclePassive" -Headers (New-OctopusConnection).header).content | ConvertFrom-Json
 
 $machineEndpoint = New-Object Octopus.Client.Model.Endpoints.ListeningTentacleEndpointResource
 $machine.EndPoint = $machineEndpoint
-$machine.Endpoint.Uri = "https://MyURL:PORT/" #URI of the machine.
-$machine.Endpoint.Thumbprint = "8A7E6157A34158EDA1B5127CB027B2A267760A4F" #Thumbprint of the machine
+$machine.Endpoint.Uri = $discover.Endpoint.Uri
+$machine.Endpoint.Thumbprint = $discover.Endpoint.Thumbprint
 
 New-OctopusResource -Resource $machine
 ```
