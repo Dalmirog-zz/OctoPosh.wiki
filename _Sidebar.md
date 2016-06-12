@@ -2,7 +2,6 @@
 
 - [[Installing the module|Installing the module]]
 - [[Setting credentials|Setting credentials]]
-- [[Understanding the "ResourceOnly" switch|Understanding the "ResourceOnly" switch]]
 
 **Cmdlets & Examples**
 
