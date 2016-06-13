@@ -89,6 +89,7 @@ New-OctopusResource -Resource $library
 $machineDisplayName = "MyTentacleName" #Name that the Tentacle will have in Octopus
 $MachineRoles = "WebServer","SomeOtherRole"#Roles of the Tentacle
 $machineHostname = "MYMachineName" #hostname of the Tentacle you want to add. This can either be the ComputerName of the IP address of the Tentacle machine.
+$MachinePort = 10933 #Port that the Tentacle is using for communications with the Octopus Server
 $machineEnvironments = "Development","Staging" #Environment where this machine will be registered
 
 
@@ -109,12 +110,12 @@ foreach ($role in $MachineRoles){
     $machine.Roles.Add($role)    
 }
 #Use the Discover API to get the machine thumbprint.
-$discover = (Invoke-WebRequest "$env:OctopusURL/api/machines/discover?host=$machineHostname&type=TentaclePassive" -Headers (New-OctopusConnection).header).content | ConvertFrom-Json
+$discovery = Get-OctopusTargetDiscoveryInfo -computername $machineHostname -Port $machinePort -CommunicationStyle Listening
 
 $machineEndpoint = New-Object Octopus.Client.Model.Endpoints.ListeningTentacleEndpointResource
 $machine.EndPoint = $machineEndpoint
 $machine.Endpoint.Uri = $discover.Endpoint.Uri
-$machine.Endpoint.Thumbprint = $discover.Endpoint.Thumbprint
+$machine.Endpoint.Thumbprint = $discover.Thumbprint
 
 New-OctopusResource -Resource $machine
 ```
