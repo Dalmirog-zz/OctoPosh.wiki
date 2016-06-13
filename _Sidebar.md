@@ -18,6 +18,7 @@
 - [[Get-OctopusProjectGroup|Get-OctopusProjectGroup]]
 - [[Get-OctopusRelease|Get-OctopusRelease]]
 - [[Get-OctopusResourceModel|Get-OctopusResourceModel]]
+- [[Get-OctopusServerThumbPrint|Get-OctopusServerThumbPrint]]
 - [[Get-OctopusSMTPConfig|Get-OctopusSMTPConfig]]
 - [[Get-OctopusTargetDiscoveryInfo|Get-OctopusTargetDiscoveryInfo]]
 - [[Get-OctopusTask|Get-OctopusTask]]
