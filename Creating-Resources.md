@@ -86,6 +86,7 @@ New-OctopusResource -Resource $library
 ```Powershell
 ##CONFIG
 
+##CONFIG##
 $machineDisplayName = "MyTentacleName" #Name that the Tentacle will have in Octopus
 $MachineRoles = "WebServer","SomeOtherRole"#Roles of the Tentacle
 $machineHostname = "MYMachineName" #hostname of the Tentacle you want to add. This can either be the ComputerName of the IP address of the Tentacle machine.
@@ -93,30 +94,35 @@ $MachinePort = 10933 #Port that the Tentacle is using for communications with th
 $machineEnvironments = "Development","Staging" #Environment where this machine will be registered
 
 
-##PROCESS
+##PROCESS##
 #Create an instance of a Machine Object
 $machine = Get-OctopusResourceModel -Resource Machine
 
 #Get Environment to use the ID to create the project
 $environments = Get-OctopusEnvironment -EnvironmentName $machineEnvironments -ResourceOnly
 
-#Add mandatory properties to the object
-$machine.name = $machineDisplayName #Display name of the machine on Octopus
+#Display name of the machine on Octopus
+$machine.name = $machineDisplayName
 
+#Adding Environment Id's to machine obj
 foreach($environment in $environments){
     $machine.EnvironmentIds.Add($environment.id)
 }
+
+#adding Roles to machine obj
 foreach ($role in $MachineRoles){
     $machine.Roles.Add($role)    
 }
-#Use the Discover API to get the machine thumbprint.
+#Use the Discover API to get the machine thumbprint and full URI
 $discovery = Get-OctopusTargetDiscoveryInfo -computername $machineHostname -Port $machinePort -CommunicationStyle Listening
 
+#setting Tentacle Mode, URI and Thumbprint
 $machineEndpoint = New-Object Octopus.Client.Model.Endpoints.ListeningTentacleEndpointResource
 $machine.EndPoint = $machineEndpoint
-$machine.Endpoint.Uri = $discover.Endpoint.Uri
-$machine.Endpoint.Thumbprint = $discover.Thumbprint
+$machine.Endpoint.Uri = $discovery.Uri
+$machine.Endpoint.Thumbprint = $discovery.Thumbprint
 
+#Creating the machine in Octopus
 New-OctopusResource -Resource $machine
 ```
 
