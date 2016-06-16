@@ -1,4 +1,12 @@
 ### 0.5.1
+- [171](https://github.com/Dalmirog/OctoPosh/issues/171): Standarize output object ID property name
+- [172](https://github.com/Dalmirog/OctoPosh/issues/172): Add New-OctopusProjectClone cmdlet
+- [175](https://github.com/Dalmirog/OctoPosh/issues/175): Get-OctopusProjectGroup is missing -ResourceOnly switch
+- [176](https://github.com/Dalmirog/OctoPosh/issues/176): Standarize output object "*Name" property name for GET cmdlets
+- [178](https://github.com/Dalmirog/OctoPosh/issues/178): Create cmdlet to get the Octopus dashboard
+- [180](https://github.com/Dalmirog/OctoPosh/issues/180): Add cmdlet or easier way to "Discover" Tentacles
+- [189](https://github.com/Dalmirog/OctoPosh/issues/189): Fix Get-OctopusDeployment "Duration" output format
+- [191](https://github.com/Dalmirog/OctoPosh/issues/191): Add a way to show servertask details
 
 ### 0.4.6
 
