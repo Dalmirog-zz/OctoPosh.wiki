@@ -4,7 +4,7 @@
 ```powershell
 Install-Module -Name Octoposh -force
 ```
-The `Install-Module` cmdlet is part of the [Windows Management Framework 5.0 Preview](http://go.microsoft.com/fwlink/?LinkId=398175)
+Having problems getting started with the Powershell Gallery? Check their [Getting started guide](https://www.powershellgallery.com/GettingStarted)
 
 2 - Run 
 ```powershell
