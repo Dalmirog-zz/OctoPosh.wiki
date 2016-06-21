@@ -1,11 +1,3 @@
-***
-Known issue with Update-OctopusVariableSet not being able to handle single scopes with multiple values (eg an "Environment" scope set to 2 environments)
-
-- [129](https://github.com/Dalmirog/OctoPosh/issues/129) Update-OctopusVariableSet cannot handle single scopes with multiple variables
-
-***
-
-
 Variable Sets (both Library's and Project's) can by modified using `Update-OctopusVariableSet` along with a JSON file with variables.
 
 ### Usage
