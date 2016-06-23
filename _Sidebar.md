@@ -5,7 +5,7 @@
 
 **Cmdlets & Examples**
 
-[//]:Start
+[//]:Start This comment line must always come right BEFORE the cmdlets
 - [[Block-OctopusRelease|Block-OctopusRelease]]
 - [[Get-OctopusConnectionInfo|Get-OctopusConnectionInfo]]
 - [[Get-OctopusDashboard|Get-OctopusDashboard]]
@@ -43,7 +43,7 @@
 - [[Update-OctopusReleaseVariableSet|Update-OctopusReleaseVariableSet]]
 - [[Update-OctopusResource|Update-OctopusResource]]
 - [[Update-OctopusVariableSet|Update-OctopusVariableSet]]
-[//]:End
+[//]:End This comment line must always come right AFTER the cmdlets
 
 **Advanced Examples**
 
