@@ -5,6 +5,7 @@
 
 **Cmdlets & Examples**
 
+[//]: # (This may be the most platform independent comment)
 - [[Block-OctopusRelease|Block-OctopusRelease]]
 - [[Get-OctopusConnectionInfo|Get-OctopusConnectionInfo]]
 - [[Get-OctopusDashboard|Get-OctopusDashboard]]
@@ -42,6 +43,7 @@
 - [[Update-OctopusReleaseVariableSet|Update-OctopusReleaseVariableSet]]
 - [[Update-OctopusResource|Update-OctopusResource]]
 - [[Update-OctopusVariableSet|Update-OctopusVariableSet]]
+[//]: # (This may be the most platform independent comment)
 
 **Advanced Examples**
 
