@@ -8,7 +8,7 @@
 
     # Mode. Sidebar el CMDlets
     [ValidateSet('SideBar','Cmdlets')] 
-    [switch]$Mode
+    [String]$Mode
 
 )
 
