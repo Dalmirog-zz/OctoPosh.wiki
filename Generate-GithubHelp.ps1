@@ -1,4 +1,5 @@
-﻿Param
+﻿[CmdletBinding()]    
+Param
 (
     # Module to get help files from
     [string]$Module = "Octoposh",
