@@ -1,16 +1,14 @@
-﻿[CmdletBinding(DefaultParameterSetName='GetHelp')]
-[Alias()]    
-Param
+﻿Param
 (
-    # Cmdlet name
-    [parameter(parametersetname = "GetHelp")]
+    # Module to get help files from
     [string]$Module = "Octoposh",
 
-    # Destionation directory
+    # Destination directory
     [string]$Destination = $PSScriptRoot,
 
-    [parameter(parametersetname = "GetSidebar")]
-    [switch]$SidebarOnly
+    # Mode. Sidebar el CMDlets
+    [ValidateSet('SideBar','Cmdlets')] 
+    [switch]$Mode
 
 )
 
@@ -32,7 +30,7 @@ Begin
 }
 Process
 {
-    If($SidebarOnly){
+    If($Mode -eq "Sidebar"){
                     
 	    foreach($cmdlet in $cmdlets){ 
             
