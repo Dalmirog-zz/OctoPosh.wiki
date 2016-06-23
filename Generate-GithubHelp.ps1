@@ -44,11 +44,13 @@ Process
         
         So it goes like this:
         #>
-
+        Write-Verbose "Generating sidebar"
         $sidebarFile = "$Wikisource\_Sidebar.md"
 
         #Get the current content of _Sidebar.md
         $Originalsidebar = Get-Content $sidebarFile
+
+        Write-Verbose "Lines on the sidebar before magic: $($originalSidebar.count)"
 
         #Create a hastable that will hold the line number where the marks "[//]:start" & "[//]:end" were inserted on _sidebar.md
         $marks = @{ start = $null
@@ -73,6 +75,11 @@ Process
 
         #Inject into _sidebar.md the actual cmdlet names in the format "- [[cmdletname|Cmdletname]]" 
         Get-WikiCmdlets | Out-File $sidebarFile -Append
+
+        If($PSCmdlet.MyInvocation.BoundParameters["Verbose"].IsPresent){
+            $Finalsidebar = Get-Content $sidebarFile
+            Write-Verbose "Lines on the sidebar after magic: $($FinalSidebar.count)"
+        }
 
         #Inject into _sidebar.md eveything that used to be there from line that had "[//]:end" to the last line
         $Originalsidebar[($marks.end)..($Originalsidebar.Count)] | Out-File $sidebarFile -Append
