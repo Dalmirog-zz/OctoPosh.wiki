@@ -5,7 +5,7 @@
 
 **Cmdlets & Examples**
 
-[//Start]
+[//]:Start
 - [[Block-OctopusRelease|Block-OctopusRelease]]
 - [[Get-OctopusConnectionInfo|Get-OctopusConnectionInfo]]
 - [[Get-OctopusDashboard|Get-OctopusDashboard]]
@@ -43,7 +43,7 @@
 - [[Update-OctopusReleaseVariableSet|Update-OctopusReleaseVariableSet]]
 - [[Update-OctopusResource|Update-OctopusResource]]
 - [[Update-OctopusVariableSet|Update-OctopusVariableSet]]
-[//End]
+[//]:End
 
 **Advanced Examples**
 
