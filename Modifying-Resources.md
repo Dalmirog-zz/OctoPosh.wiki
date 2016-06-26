@@ -172,3 +172,63 @@ $user.DisplayName = "NewUserDisplayName"
 
 Update-OctopusResource -Resource $user
 ```
+
+##Lifecycles
+
+###Adding a phase to a lifecycle
+```Powershell
+#Getting the lifecycle to which you'll be adding the phase
+$lifecycle = Get-OctopusLifeCycle -LifeCycleName NewLifecycle
+
+#regionCreating the phase
+
+#Creating phase object
+$phase = New-Object Octopus.Client.Model.PhaseResource
+
+#Setting phase name
+$phase.Name = "Development"
+
+#Set minimum environments before promotion
+#$phase.MinimumEnvironmentsBeforePromotion = 1
+
+#region Setting optional environments
+$autoenv = Get-OctopusEnvironment -EnvironmentName "Development" -ResourceOnly
+$rc = New-Object Octopus.Client.Model.ReferenceCollection
+$rc.Add($autoenv.id)
+$phase.OptionalDeploymentTargets = $rc
+#endregion
+
+#region Setting automatic environments to deploy to when realease reaches the phase
+#$autoenv = Get-OctopusEnvironment -EnvironmentName "Development" -ResourceOnly
+#$rc = New-Object Octopus.Client.Model.ReferenceCollection
+#$rc.Add($autoenv.id)
+#$phase.AutomaticDeploymentTargets = $rc
+#endregion
+
+#region Retention Policy for the phase. Comment this entire region if you don't wanna set a retention policy for this phase
+
+#Release retention unit. It can be "Items" or "Days"
+$ReleaseRetentionUnit = [Octopus.Client.Model.RetentionUnit]::Items
+
+#Amount of Days/Items for the release retention policy
+$ReleaseRetentionAmount = 1
+
+#Items on tentacle retention unit. It can be "Items or "Days"
+$TentacleRetentionUnit = [Octopus.Client.Model.RetentionUnit]::Items
+
+#Amount of Days/Items for the Items-on-Tentacle retention policy
+$TentacleRetentionAmount = 1
+
+#Creating retention objects
+$ReleaseRetention = New-Object Octopus.Client.Model.RetentionPeriod -ArgumentList($ReleaseRetentionAmount,$releaseretentionUnit)
+$TentacleRetention = New-Object Octopus.Client.Model.RetentionPeriod -ArgumentList($TentacleRetentionAmount,$TentacleRetentionUnit)
+#endregion
+
+#endregion
+
+#Adding phase to environment
+$lifecycle.resource.Phases.Add($phase)
+
+##Saving the lifecycle with the new phase to Octopus##
+Update-OctopusResource -Resource $lifecycle.Resource
+```
