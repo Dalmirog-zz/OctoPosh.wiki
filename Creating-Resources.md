@@ -240,3 +240,40 @@ $teamObj.MemberUserIds = $userIds
 #(finally) creating the team!
 New-OctopusResource -Resource $teamObj
 ```
+
+###Lifecycles
+
+To see how to add phases and environments to a lifecycle, check [Modifying Lifecycles](https://github.com/Dalmirog/OctoPosh/wiki/Modifying-Resources#lifecycles)
+
+```Powershell
+$lifecycle = Get-OctopusResourceModel -Resource Lifecycle
+
+#Setting lifecycle name
+$lifecycle.Name = "NewLifecycle"
+
+#Setting lifecycle description
+$lifecycle.Description = "This is a new lifecycle"
+
+#Release retention unit. It can be "Items" or "Days"
+$ReleaseRetentionUnit = [Octopus.Client.Model.RetentionUnit]::Items
+
+#Amount of Days/Items for the release retention policy
+$ReleaseRetentionAmount = 1
+
+#Items on tentacle retention unit. It can be "Items or "Days"
+$TentacleRetentionUnit = [Octopus.Client.Model.RetentionUnit]::Items
+
+#Amount of Days/Items for the Items-on-Tentacle retention policy
+$TentacleRetentionAmount = 1
+
+#Creating retention objects
+$ReleaseRetention = New-Object Octopus.Client.Model.RetentionPeriod -ArgumentList($ReleaseRetentionAmount,$releaseretentionUnit)
+$TentacleRetention = New-Object Octopus.Client.Model.RetentionPeriod -ArgumentList($TentacleRetentionAmount,$TentacleRetentionUnit)
+
+#Adding retention objects to lifecycle object
+$lifecycle.ReleaseRetentionPolicy = $ReleaseRetention
+$lifecycle.TentacleRetentionPolicy = $TentacleRetention
+
+#Creating the lifecycle
+New-OctopusResource -Resource $lifecycle
+```
