@@ -101,6 +101,64 @@ Update-OctopusResource -Resource $EnvMachines.resource -Force
 
 ##Variable Sets
 
+###Add a variable to a Project/Library variable set
+```Powershell
+$ProjectName = "" #Name of the project to which the variable set belongs. You could also use a LibraryVariable set here, but you'll have to then change -ProjectName for -LibrarySetName when calling Get-OctopusProject
+
+#Get the var set
+$varset = Get-OctopusVariableSet -Projectname $projectname -ResourceOnly
+
+#Make changes to the variables in $varset.Variables
+$Variable = New-Object Octopus.Client.Model.VariableResource
+
+#Update variable
+$Variable.Name = "MyVar" #Name of the variable
+$variable.Value = "MYValue" #value of the variable
+$Variable.IsSensitive = $false #Set to $true if you want to treat this variable as sensitive 
+
+#Scope examples
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Environment, (New-Object Octopus.Client.Model.ScopeValue("Environments-1")))
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Role, (New-Object Octopus.Client.Model.ScopeValue("WebServer")))
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Machine, (New-Object Octopus.Client.Model.ScopeValue("Machines-1")))
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Action, (New-Object Octopus.Client.Model.ScopeValue("7455dcd0-c3b3-4ea0-a4c5-58acb6d0a855")))
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Channel, (New-Object Octopus.Client.Model.ScopeValue("Channels-323")))
+
+#Add the variable to the variable set
+$varset.Variables.Add($Variable)
+
+#Save changes of the variable set
+Update-OctopusResource -Resource $varset
+```
+
+###Edit a variable of a Project/Library variable set
+```Powershell
+$ProjectName = "" #Name of the project to which the variable set belongs. You could also use a LibraryVariable set here, but you'll have to then change -ProjectName for -LibrarySetName when calling Get-OctopusProject
+$variableName = "" #Name of the variable you want to modify
+#Get the var set
+$varset = Get-OctopusVariableSet -Projectname $projectname -ResourceOnly
+
+#Get the variable you are looking for
+$Variable = $varset.Variables | ?{$_.name -eq $variableName}
+
+#Make changes to the variable
+$Variable.Name = "" #New variable name
+$Variable.Value = "" #New Variable Value
+
+#Scope examples
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Environment, (New-Object Octopus.Client.Model.ScopeValue("Environments-1")))
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Role, (New-Object Octopus.Client.Model.ScopeValue("WebServer")))
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Machine, (New-Object Octopus.Client.Model.ScopeValue("Machines-1")))
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Action, (New-Object Octopus.Client.Model.ScopeValue("7455dcd0-c3b3-4ea0-a4c5-58acb6d0a855")))
+#$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Channel, (New-Object Octopus.Client.Model.ScopeValue("Channels-323")))
+
+#Since there's no "Update" method, you need to remove it and then add it to the Varset
+$varset.Variables.Remove($Variable)
+$varset.Variables.Add($Variable)
+
+#Save changes of the variable set
+Update-OctopusResource -Resource $varset
+```
+
 ###Put all of a (single) Project's variables into a New Library Variable Set
 ```Powershell
 $NewLibraryVariableSetName = "MyNewVariableSet" #Name of the new Library Variable Set
