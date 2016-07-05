@@ -143,6 +143,7 @@ $Variable = $varset.Variables | ?{$_.name -eq $variableName}
 #Make changes to the variable
 $Variable.Name = "" #New variable name
 $Variable.Value = "" #New Variable Value
+$Variable.IsSensitive = $false #Set to $true if you want to treat this variable as sensitive 
 
 #Scope examples
 #$Variable.Scope.Add([Octopus.Client.Model.Scopefield]::Environment, (New-Object Octopus.Client.Model.ScopeValue("Environments-1")))
