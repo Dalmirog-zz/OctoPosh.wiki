@@ -58,6 +58,14 @@ New-OctopusResource -Resource $Environment
 #Create an instance of an Nuget Feed object
 $Feed = Get-OctopusResourceModel -Resource NugetFeed
 
+#If you need authentication
+#$Feed.Username = "Username"
+
+#$sensitiveValue = New-Object Octopus.Client.Model.SensitiveValue
+#$sensitiveValue.NewValue = "P4ssW0rd"
+
+#$Feed.Password = $sensitiveValue
+
 #Add mandatory properties to the object
 $Feed.Name = "MyExternalFeed"
 $Feed.FeedUri = "https://MyFeed.com/Nuget"
