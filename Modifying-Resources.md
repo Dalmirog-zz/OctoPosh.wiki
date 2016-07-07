@@ -222,6 +222,34 @@ $team.MemberUserIds.Add($user.id)
 Update-OctopusResource -Resource $team
 ```
 
+##Feeds
+###Modifying a feed
+```Powershell
+#Getting the feed
+$feed = Get-OctopusFeed -FeedName MyExternalFeed
+
+#region If you need to add authentication
+#$Feed.Resource.Username = "Username"
+
+#$sensitiveValue = New-Object Octopus.Client.Model.SensitiveValue
+#$sensitiveValue.NewValue = "P4ssW0rd"
+
+#$Feed.Resource.Password = $sensitiveValue
+#endregion
+
+#region if you need to clear existing credentials
+#$feed.Resource.Username = $null
+#$feed.Resource.Password.HasValue = $false
+#endregion
+
+#Modify mandatory feed name in Octopus and URL
+$Feed.Resource.Name = "MynewExternalFeed"
+$Feed.Resource.FeedUri = "https://new.MyFeed.com/Nuget"
+
+#Save the changes in Octopus
+Update-OctopusResource -Resource $Feed.resource
+```
+
 ##Users
 
 ###Change a user display name
