@@ -5,7 +5,7 @@ The `Install-Module` cmdlet is part of WMF5. For more info about it, download li
 
 1 - Open Powershell as administrator and run 
 ```powershell
-Install-Module -Module Octoposh -force
+Install-Module -Name Octoposh -force
 ```
 
 2 - Run 
