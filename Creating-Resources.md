@@ -285,3 +285,24 @@ $lifecycle.TentacleRetentionPolicy = $TentacleRetention
 #Creating the lifecycle
 New-OctopusResource -Resource $lifecycle
 ```
+
+Cloning a lifecycle
+```Powershell
+$baseLifecycleName = "" #Name of the lifecycle you want to clone
+$cloneLifecycleName = "" #Name of the new lifecycle
+
+#Getting base lifecycle
+$baseLifecycle = Get-OctopusLifeCycle -Name $baseLifecycle
+
+#Simply creating a new variable called $NewLifecycle to make things more clear. I know its pointing to the same object in memory.
+$newLifecycle = $baseLifecycle
+
+#Nullifying ID so Octopus treats lifecycle as a new one
+$newLifecycle.resource.id = $null
+
+#setting new lifecycle name
+$newLifecycle.resource.name = $cloneLifecycleName
+
+#saving lifecycle to DB
+New-OctopusResource -Resource $newLifecycle.Resource
+```
