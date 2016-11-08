@@ -56,7 +56,7 @@ Get-OctopusLifecycle -name "MyLifecycle" | Remove-OctopusResource
 ```
 
 ###Users
-```#Powershell
+```Powershell
 $user = Get-OctopusUser -name "MyUser" 
 Remove-OctopusResource -resource $user
 ```
