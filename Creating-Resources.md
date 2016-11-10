@@ -168,8 +168,8 @@ $newUser.IsService = $false #Set $true if you are trying to create a service acc
 New-OctopusResource -Resource $newUser
 ```
 
-### User Account
-**Creating a user account**
+### Service Account
+**Creating a Service Account**
 ```Powershell
 $ServiceAccountName = "MyServiceAccount"
 $ServiceAccountDisplayName = "MyServiceAccount"
