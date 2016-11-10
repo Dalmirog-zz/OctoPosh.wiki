@@ -168,6 +168,22 @@ $newUser.IsService = $false #Set $true if you are trying to create a service acc
 New-OctopusResource -Resource $newUser
 ```
 
+### User Account
+**Creating a user account**
+```Powershell
+$ServiceAccountName = "MyServiceAccount"
+$ServiceAccountDisplayName = "MyServiceAccount"
+
+$newuser = New-Object Octopus.Client.Model.UserResource
+
+$newuser.IsService = $true
+$newuser.Username = $ServiceAccountName
+$newuser.DisplayName = $ServiceAccountDisplayName
+$newuser.IsActive = $true
+
+New-OctopusResource -Resource $newuser
+```
+
 ###Teams
 
 **Creating a team with 1 role and scoped to 1 Project, 1 Environment, 1 User and 1 Active Directory group**
