@@ -210,7 +210,7 @@ foreach($variable in $ProjectVariableSet.Resource.Variables){
 Update-OctopusResource -Resource $LibraryVariableSet.Resource -Force
 ```
 
-#Move Variables between variable sets
+###Move Variables between variable sets
 ```Powershell
 $varset = Get-OctopusVariableSet -LibrarySetName "variable set 1" -ResourceOnly
 $varset2 = Get-OctopusVariableSet -LibrarySetName "variable set 2" -ResourceOnly
