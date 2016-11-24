@@ -210,6 +210,15 @@ foreach($variable in $ProjectVariableSet.Resource.Variables){
 Update-OctopusResource -Resource $LibraryVariableSet.Resource -Force
 ```
 
+#Move Variables between variable sets
+```Powershell
+$varset = Get-OctopusVariableSet -LibrarySetName "variable set 1" -ResourceOnly
+$varset2 = Get-OctopusVariableSet -LibrarySetName "variable set 2" -ResourceOnly
+$vars = $varset.Variables | ?{$_.name.StartsWith("AchievementRate")}
+foreach ($var in $vars) {$varset2.Variables.Add($var)}
+Update-OctopusResource -Resource $varset2
+```
+
 ##Teams
 
 ###Add a user to a team
