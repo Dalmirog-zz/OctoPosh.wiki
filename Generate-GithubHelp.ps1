@@ -53,13 +53,13 @@ Process
 
         $help = Get-Help $cmdlet
 
-        "###Summary" | Out-File $OutFile -Append
+        "### Summary" | Out-File $OutFile -Append
         #$null = "$($help.Synopsis)`n" | Out-File $OutFile -Append
         "$($help.Synopsis)`n" | Out-File $OutFile -Append
 
         if(![string]::IsNullOrEmpty($help.parameters)){
 
-            "###Parameters" | Out-File $OutFile -Append
+            "### Parameters" | Out-File $OutFile -Append
 
             "| Name | DataType          | Description |" | Out-File $OutFile -Append
             "| ------------- | ----------- | ----------- |" | Out-File $OutFile -Append
@@ -72,14 +72,14 @@ Process
             "" | Out-File $OutFile -Append
         }
 
-        "###Syntax" | Out-File $OutFile -Append
+        "### Syntax" | Out-File $OutFile -Append
         #$help.syntax | clip.exe ; Get-Clipboard -OutVariable Syntax | Out-Null
         $Syntax = $help.syntax
         " ``````Powershell" | Out-File $OutFile -Append
         $syntax | Out-File $OutFile -Append
         "`````` `n" | Out-File $OutFile -Append
 
-        "###Examples" | Out-File $OutFile -Append
+        "### Examples" | Out-File $OutFile -Append
         foreach ($example in $help.examples.example){
             $title = $example.title.Replace("-","").trim().insert(0,"**").insert(11,"**")
 
