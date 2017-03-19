@@ -1,17 +1,16 @@
-﻿[CmdletBinding()]    
+﻿[CmdletBinding(DefaultParameterSetName='GetHelp')]
+[Alias()]    
 Param
 (
-    # Module to get help files from
-    [Parameter(Mandatory = $true)]
-    [string]$Module,
+    # Cmdlet name
+    [parameter(parametersetname = "GetHelp")]
+    [string]$Module = "Octoposh",
 
-    # Destination directory
-    [string]$Wikisource = $PSScriptRoot,
+    # Destionation directory
+    [string]$Destination = $PSScriptRoot,
 
-    # Mode. Sidebar el CMDlets
-    [Parameter(Mandatory = $true)]
-    [ValidateSet('SideBar','Cmdlets')] 
-    [String]$Mode
+    [parameter(parametersetname = "GetSidebar")]
+    [switch]$SidebarOnly
 
 )
 
@@ -19,76 +18,34 @@ Begin
 {    
     $cmdlets = Get-Command -Module $Module | select -ExpandProperty Name
     
-    #Function to get the cmdlets formatted to add them to the Github wiki _sidebar.md
+    #Function to get the cmdlets formatted to add them to the Github wiki index
     function Get-WikiCmdlets{ 
          
         $cmdlets = Get-Command -Module Octoposh
         $list = @()
         foreach($cmdlet in $cmdlets.Name){             
-            #Write-Output "- [[$cmdlet|$Cmdlet]]"
+            Write-Output "- [[$cmdlet|$Cmdlet]]"
             $list += "- [[$cmdlet|$Cmdlet]]"        
         }
-        return $list
     }
 
 }
 Process
 {
-    If($Mode -eq "Sidebar"){
-        
-        <#
-        #This rather nasty function's goal is to programatically generate the content of _sidebar.md 
-        using the comdlets provided by "Get-commands -module $modulename"        
+    If($SidebarOnly){
+                    
+	    foreach($cmdlet in $cmdlets){ 
+            
+            Write-Output "- [[$cmdlet|$Cmdlet]]"  
+         
+	    }  
 
-        The tricky part is that the cmdlets need to be injected in the "cmdlets" section of it, which is RIGHT IN THE MIDDLE
-        
-        So it goes like this:
-        #>
-        Write-Verbose "Generating sidebar"
-        $sidebarFile = "$Wikisource\_Sidebar.md"
-
-        #Get the current content of _Sidebar.md
-        $Originalsidebar = Get-Content $sidebarFile
-
-        Write-Verbose "Lines on the sidebar before magic: $($originalSidebar.count)"
-
-        #Create a hastable that will hold the line number where the marks "[//]:start" & "[//]:end" were inserted on _sidebar.md
-        $marks = @{ start = $null
-                    end = $null}
-
-        foreach($line in $Originalsidebar){
-            If($line -like "*:start*"){
-                #Getting the line number of the line that says "[//]:Start"
-                $marks.start = $Originalsidebar.IndexOf($line)
-            }
-            elseIf($line -like "*:end*"){
-
-                #Getting the line number of the line that says "[//]:End"
-                $marks.end = $Originalsidebar.IndexOf($line) 
-            }
-        }
-        #Clear the content of _sidebar.md
-        Clear-Content $sidebarFile
-
-        #Inject into _sidebar.md eveything that used to be there from lines 0 to the line that had "[//]:Start"
-        $Originalsidebar[0..$marks.start] | Out-File $sidebarFile -Append
-
-        #Inject into _sidebar.md the actual cmdlet names in the format "- [[cmdletname|Cmdletname]]" 
-        Get-WikiCmdlets | Out-File $sidebarFile -Append
-
-        If($PSCmdlet.MyInvocation.BoundParameters["Verbose"].IsPresent){
-            $Finalsidebar = Get-Content $sidebarFile
-            Write-Verbose "Lines on the sidebar after magic: $($FinalSidebar.count)"
-        }
-
-        #Inject into _sidebar.md eveything that used to be there from line that had "[//]:end" to the last line
-        $Originalsidebar[($marks.end)..($Originalsidebar.Count)] | Out-File $sidebarFile -Append
     } 
         
     else{
         foreach ($cmdlet in $cmdlets){
 
-        $OutFile = Join-Path $Wikisource ($cmdlet + ".md")
+        $OutFile = Join-Path $Destination ($cmdlet + ".md")
 
         Write-Verbose "Processing: $outfile"
             
@@ -138,6 +95,6 @@ Process
 }
 End
 {
-        
+        Get-WikiCmdlets | clip
 }
 

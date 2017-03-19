@@ -39,15 +39,8 @@ Get-OctopusVariableSet -LibrarySetName "MyLibrarySet" | Remove-OctopusResource
 ```
 
 ###Machines
-
-- Remove the machine "MySQLDatabase"
 ```Powershell
 Get-OctopusMachine -Name "MySQLDatabase" | Remove-OctopusResource
-```
-
-- Remove all the machines with status "Offline" from the environment "Development"
-```Powershell
-Get-OctopusMachine -EnvironmentName Development | ?{$_.status -eq "Offline"} | Remove-OctopusResource
 ```
 
 ###Lifecycles
@@ -56,7 +49,7 @@ Get-OctopusLifecycle -name "MyLifecycle" | Remove-OctopusResource
 ```
 
 ###Users
-```Powershell
+```#Powershell
 $user = Get-OctopusUser -name "MyUser" 
 Remove-OctopusResource -resource $user
 ```

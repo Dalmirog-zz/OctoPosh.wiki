@@ -1,16 +1,3 @@
-### 0.6.0
-- [Breaking Change] [234](https://github.com/Dalmirog/OctoPosh/issues/234): Port Octoposh to C#.
-
-### 0.5.1
-- [171](https://github.com/Dalmirog/OctoPosh/issues/171): Standarize output object ID property name
-- [172](https://github.com/Dalmirog/OctoPosh/issues/172): Add New-OctopusProjectClone cmdlet
-- [175](https://github.com/Dalmirog/OctoPosh/issues/175): Get-OctopusProjectGroup is missing -ResourceOnly switch
-- [176](https://github.com/Dalmirog/OctoPosh/issues/176): Standarize output object "*Name" property name for GET cmdlets
-- [178](https://github.com/Dalmirog/OctoPosh/issues/178): Create cmdlet to get the Octopus dashboard
-- [180](https://github.com/Dalmirog/OctoPosh/issues/180): Add cmdlet or easier way to "Discover" Tentacles
-- [189](https://github.com/Dalmirog/OctoPosh/issues/189): Fix Get-OctopusDeployment "Duration" output format
-- [191](https://github.com/Dalmirog/OctoPosh/issues/191): Add a way to show servertask details
-
 ### 0.4.6
 
 **Breaking change:** Due to [changes in the Octopus API](http://docs.octopusdeploy.com/display/OD/Sensitive+Properties+API+Changes+in+Release+3.3), the Octopus client that the Octoposh module uses had to be updated to [3.3](https://www.nuget.org/packages/Octopus.Client/). This means that to use Octoposh `0.4.6` you'll need to have your Octopus server in 3.3.x.

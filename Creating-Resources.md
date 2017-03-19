@@ -58,14 +58,6 @@ New-OctopusResource -Resource $Environment
 #Create an instance of an Nuget Feed object
 $Feed = Get-OctopusResourceModel -Resource NugetFeed
 
-#If you need authentication
-#$Feed.Username = "Username"
-
-#$sensitiveValue = New-Object Octopus.Client.Model.SensitiveValue
-#$sensitiveValue.NewValue = "P4ssW0rd"
-
-#$Feed.Password = $sensitiveValue
-
 #Add mandatory properties to the object
 $Feed.Name = "MyExternalFeed"
 $Feed.FeedUri = "https://MyFeed.com/Nuget"
@@ -94,43 +86,36 @@ New-OctopusResource -Resource $library
 ```Powershell
 ##CONFIG
 
-##CONFIG##
 $machineDisplayName = "MyTentacleName" #Name that the Tentacle will have in Octopus
 $MachineRoles = "WebServer","SomeOtherRole"#Roles of the Tentacle
 $machineHostname = "MYMachineName" #hostname of the Tentacle you want to add. This can either be the ComputerName of the IP address of the Tentacle machine.
-$MachinePort = 10933 #Port that the Tentacle is using for communications with the Octopus Server
 $machineEnvironments = "Development","Staging" #Environment where this machine will be registered
 
 
-##PROCESS##
+##PROCESS
 #Create an instance of a Machine Object
 $machine = Get-OctopusResourceModel -Resource Machine
 
 #Get Environment to use the ID to create the project
 $environments = Get-OctopusEnvironment -EnvironmentName $machineEnvironments -ResourceOnly
 
-#Display name of the machine on Octopus
-$machine.name = $machineDisplayName
+#Add mandatory properties to the object
+$machine.name = $machineDisplayName #Display name of the machine on Octopus
 
-#Adding Environment Id's to machine obj
 foreach($environment in $environments){
     $machine.EnvironmentIds.Add($environment.id)
 }
-
-#adding Roles to machine obj
 foreach ($role in $MachineRoles){
     $machine.Roles.Add($role)    
 }
-#Use the Discover API to get the machine thumbprint and full URI
-$discovery = Get-OctopusTargetDiscoveryInfo -computername $machineHostname -Port $machinePort -CommunicationStyle Listening
+#Use the Discover API to get the machine thumbprint.
+$discover = (Invoke-WebRequest "$env:OctopusURL/api/machines/discover?host=$machineHostname&type=TentaclePassive" -Headers (New-OctopusConnection).header).content | ConvertFrom-Json
 
-#setting Tentacle Mode, URI and Thumbprint
 $machineEndpoint = New-Object Octopus.Client.Model.Endpoints.ListeningTentacleEndpointResource
 $machine.EndPoint = $machineEndpoint
-$machine.Endpoint.Uri = $discovery.Uri
-$machine.Endpoint.Thumbprint = $discovery.Thumbprint
+$machine.Endpoint.Uri = $discover.Endpoint.Uri
+$machine.Endpoint.Thumbprint = $discover.Endpoint.Thumbprint
 
-#Creating the machine in Octopus
 New-OctopusResource -Resource $machine
 ```
 
@@ -166,22 +151,6 @@ $newUser.IsActive = $true # Set as false if you want the user to be disabled as 
 $newUser.IsService = $false #Set $true if you are trying to create a service account
 
 New-OctopusResource -Resource $newUser
-```
-
-### Service Account
-**Creating a Service Account**
-```Powershell
-$ServiceAccountName = "MyServiceAccount"
-$ServiceAccountDisplayName = "MyServiceAccount"
-
-$newuser = New-Object Octopus.Client.Model.UserResource
-
-$newuser.IsService = $true
-$newuser.Username = $ServiceAccountName
-$newuser.DisplayName = $ServiceAccountDisplayName
-$newuser.IsActive = $true
-
-New-OctopusResource -Resource $newuser
 ```
 
 ###Teams
@@ -263,62 +232,4 @@ $teamObj.MemberUserIds = $userIds
 
 #(finally) creating the team!
 New-OctopusResource -Resource $teamObj
-```
-
-###Lifecycles
-
-To see how to add phases and environments to a lifecycle, check [Modifying Lifecycles](https://github.com/Dalmirog/OctoPosh/wiki/Modifying-Resources#lifecycles)
-
-```Powershell
-$lifecycle = Get-OctopusResourceModel -Resource Lifecycle
-
-#Setting lifecycle name
-$lifecycle.Name = "NewLifecycle"
-
-#Setting lifecycle description
-$lifecycle.Description = "This is a new lifecycle"
-
-#Release retention unit. It can be "Items" or "Days"
-$ReleaseRetentionUnit = [Octopus.Client.Model.RetentionUnit]::Items
-
-#Amount of Days/Items for the release retention policy
-$ReleaseRetentionAmount = 1
-
-#Items on tentacle retention unit. It can be "Items or "Days"
-$TentacleRetentionUnit = [Octopus.Client.Model.RetentionUnit]::Items
-
-#Amount of Days/Items for the Items-on-Tentacle retention policy
-$TentacleRetentionAmount = 1
-
-#Creating retention objects
-$ReleaseRetention = New-Object Octopus.Client.Model.RetentionPeriod -ArgumentList($ReleaseRetentionAmount,$releaseretentionUnit)
-$TentacleRetention = New-Object Octopus.Client.Model.RetentionPeriod -ArgumentList($TentacleRetentionAmount,$TentacleRetentionUnit)
-
-#Adding retention objects to lifecycle object
-$lifecycle.ReleaseRetentionPolicy = $ReleaseRetention
-$lifecycle.TentacleRetentionPolicy = $TentacleRetention
-
-#Creating the lifecycle
-New-OctopusResource -Resource $lifecycle
-```
-
-Cloning a lifecycle
-```Powershell
-$baseLifecycleName = "" #Name of the lifecycle you want to clone
-$cloneLifecycleName = "" #Name of the new lifecycle
-
-#Getting base lifecycle
-$baseLifecycle = Get-OctopusLifeCycle -Name $baseLifecycle
-
-#Simply creating a new variable called $NewLifecycle to make things more clear. I know its pointing to the same object in memory.
-$newLifecycle = $baseLifecycle
-
-#Nullifying ID so Octopus treats lifecycle as a new one
-$newLifecycle.resource.id = $null
-
-#setting new lifecycle name
-$newLifecycle.resource.name = $cloneLifecycleName
-
-#saving lifecycle to DB
-New-OctopusResource -Resource $newLifecycle.Resource
 ```
