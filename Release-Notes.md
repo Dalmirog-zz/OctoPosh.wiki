@@ -1,5 +1,5 @@
 ### 0.6.0
-- [234](https://github.com/Dalmirog/OctoPosh/issues/234): Port Octoposh to C#
+- [Breaking Change] [234](https://github.com/Dalmirog/OctoPosh/issues/234): Port Octoposh to C#.
 
 ### 0.5.1
 - [171](https://github.com/Dalmirog/OctoPosh/issues/171): Standarize output object ID property name
