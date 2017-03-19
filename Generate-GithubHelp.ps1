@@ -53,7 +53,7 @@ Process
 
         $help = Get-Help $cmdlet
 
-        "### Summary" | Out-File $OutFile -Append
+        "## Summary" | Out-File $OutFile -Append
         #$null = "$($help.Synopsis)`n" | Out-File $OutFile -Append
         "$($help.Synopsis)`n" | Out-File $OutFile -Append
 
