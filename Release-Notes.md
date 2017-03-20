@@ -1,3 +1,11 @@
+### 0.6.1
+
+- [242](https://github.com/Dalmirog/OctoPosh/issues/242): Running `Get-OctopusDashboard` without parameters returns all the values in the dashboard.
+
+- [243](https://github.com/Dalmirog/OctoPosh/issues/243): `Get-OctopusDashboard` parameters are now case **In**sensitive
+
+- [244](https://github.com/Dalmirog/OctoPosh/issues/244): `Get-Octopus*` parameters are now `string[]` instead of `List<string>`
+
 ### 0.6.0
 
 **[Breaking Change]**
