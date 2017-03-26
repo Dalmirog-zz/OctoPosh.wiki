@@ -1,4 +1,4 @@
-### 0.6.1/1.0.1-Beta
+### 0.6.1/1.0.0-Beta1
 
 - [242](https://github.com/Dalmirog/OctoPosh/issues/242): Running `Get-OctopusDashboard` without parameters returns all the values in the dashboard.
 
