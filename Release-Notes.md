@@ -1,4 +1,4 @@
-### 0.6.1
+### 0.6.1/1.0.1-Beta
 
 - [242](https://github.com/Dalmirog/OctoPosh/issues/242): Running `Get-OctopusDashboard` without parameters returns all the values in the dashboard.
 
@@ -6,7 +6,7 @@
 
 - [244](https://github.com/Dalmirog/OctoPosh/issues/244): `Get-Octopus*` parameters are now `string[]` instead of `List<string>`
 
-### 0.6.0
+### 0.6.0/1.0.0-Beta
 
 **[Breaking Change]**
 - [234](https://github.com/Dalmirog/OctoPosh/issues/234): Ported module to C#. Please read the entire github issue to know what changed.
