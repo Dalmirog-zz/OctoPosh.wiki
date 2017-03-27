@@ -17,14 +17,14 @@ $machine.resource.isdisabled = $true #Set to $False to enable the machine/s
 $machine | Update-OctopusResource
 ```
 
-###Enable/Disable all the machines in an environment
+### Enable/Disable all the machines in an environment
 ```Powershell
 $machines = Get-OctopusMachine -Environment UAT
 $machines | %{$_.isdisabled = $true} #Set to $False to enable the machine/s
 $machines | update-OctopusResource
 ```
 
-###Add machine to an environment
+### Add machine to an environment
 ```Powershell
 #Getting Source Environment
 $Environment = Get-OctopusEnvironment -EnvironmentName "MYEnvironment"
@@ -39,7 +39,7 @@ $machine.resource.EnvironmentIds.Add($Environment.id)
 Update-OctopusResource -Resource $machine.Resource -Force
 ```
 
-###Move the machines from one environment to another
+### Move the machines from one environment to another
 ```Powershell
 $Source = "" #Name of the source environment
 $Destination = "" #Name of the Destination environment
@@ -71,7 +71,7 @@ foreach ($machine in $machines){
 }
 ```
 
-###Update machine's roles
+### Update machine's roles
 ```Powershell
 #getting the machine
 $machine = Get-OctopusMachine -MachineName "MyMachine" 
@@ -99,9 +99,9 @@ foreach ($machine in $EnvMachines){
 Update-OctopusResource -Resource $EnvMachines.resource -Force
 ```
 
-##Variable Sets
+## Variable Sets
 
-###Put all of a (single) Project's variables into a New Library Variable Set
+### Put all of a (single) Project's variables into a New Library Variable Set
 ```Powershell
 $NewLibraryVariableSetName = "MyNewVariableSet" #Name of the new Library Variable Set
 $SourceProject = "MyProject" #Name of the project where you want to take the variables from
@@ -128,7 +128,7 @@ $NewLibraryVariableSet.Resource.Variables = $ProjectVariableSet.Resource.Variabl
 Update-OctopusResource -Resource $NewLibraryVariableSet.Resource -Force
 ```
 
-###Append all of a Project's variables into an already existing Library Variable Set
+### Append all of a Project's variables into an already existing Library Variable Set
 ```Powershell
 #Name of the libraty variable set where you want to put the variables on
 $LibraryVariableSetName = "MyAlreadyExistingVariable" 
@@ -151,9 +151,9 @@ foreach($variable in $ProjectVariableSet.Resource.Variables){
 Update-OctopusResource -Resource $LibraryVariableSet.Resource -Force
 ```
 
-##Teams
+## Teams
 
-###Add a user to a team
+### Add a user to a team
 ```Powershell
 $user = Get-OctopusUser -UserName "MyUserToAdd"
 $team = Get-OctopusTeam -TeamName "MyTeam"
@@ -163,9 +163,9 @@ $team.MemberUserIds.Add($user.id)
 Update-OctopusResource -Resource $team
 ```
 
-##Users
+## Users
 
-###Change a user display name
+### Change a user display name
 ```Powershell
 $user = Get-OctopusUser -UserName "MyUsername"
 $user.DisplayName = "NewUserDisplayName"
