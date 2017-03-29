@@ -11,7 +11,7 @@
 
 - [244](https://github.com/Dalmirog/OctoPosh/issues/244): `Get-Octopus*` parameters are now `string[]` instead of `List<string>`
 
-### 0.6.0/1.0.0-Beta
+### 0.6.0/1.0.0-Beta0
 
 **[Breaking Change]**
 - [234](https://github.com/Dalmirog/OctoPosh/issues/234): Ported module to C#. Please read the entire github issue to know what changed.
