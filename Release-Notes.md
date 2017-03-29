@@ -1,3 +1,8 @@
+### 0.6.2/1.0.0-Beta2
+
+- [249](https://github.com/Dalmirog/OctoPosh/issues/249): `Get-OctopusRelease` now includes package info.
+- [247](https://github.com/Dalmirog/OctoPosh/issues/247): `Get-OctopusProject` makes less API Calls and uses more already-in-memory info.
+
 ### 0.6.1/1.0.0-Beta1
 
 - [242](https://github.com/Dalmirog/OctoPosh/issues/242): Running `Get-OctopusDashboard` without parameters returns all the values in the dashboard.
