@@ -21,14 +21,21 @@
 - [[Get-OctopusTagSet|Get-OctopusTagSet]]
 - [[Get-OctopusTeam|Get-OctopusTeam]]
 - [[Get-OctopusTenant|Get-OctopusTenant]]
+- [[Get-OctopusToolPath|Get-OctopusToolPath]]
+- [[Get-OctopusToolsFolder|Get-OctopusToolsFolder]]
+- [[Get-OctopusToolVersion|Get-OctopusToolVersion]]
 - [[Get-OctopusUser|Get-OctopusUser]]
 - [[Get-OctopusVariableSet|Get-OctopusVariableSet]]
+- [[Install-OctopusTool|Install-OctopusTool]]
 - [[New-OctopusConnection|New-OctopusConnection]]
 - [[New-OctopusResource|New-OctopusResource]]
 - [[Remove-OctopusResource|Remove-OctopusResource]]
 - [[Set-OctopusConnectionInfo|Set-OctopusConnectionInfo]]
 - [[Set-OctopusReleaseStatus|Set-OctopusReleaseStatus]]
+- [[Set-OctopusToolPath|Set-OctopusToolPath]]
+- [[Set-OctopusToolsFolder|Set-OctopusToolsFolder]]
 - [[Update-OctopusResource|Update-OctopusResource]]
+
 
 **Advanced Examples**
 
