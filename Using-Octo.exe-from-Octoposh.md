@@ -1,3 +1,5 @@
+*If you don't know what `Octo.exe` is, stop right here and read the Octopus documentation: https://octopus.com/docs/api-and-integration/octo.exe-command-line*
+
 # Using Octo.exe from Octoposh
 
 While **Octoposh** doesn't have specific cmdlets to create and deploy releases, it does have a set of cmdlets that allows the user to download `Octo.exe` to do all these things.
