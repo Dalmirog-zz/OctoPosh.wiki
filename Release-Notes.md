@@ -1,3 +1,7 @@
+### 0.6.3/1.0.0-Beta3
+
+- [183](https://github.com/Dalmirog/OctoPosh/issues/183): Octoposh now allows users to download and invoke Octo.exe to be able to create releases, start deployments and [much more](https://octopus.com/docs/api-and-integration/octo.exe-command-line).
+
 ### 0.6.2/1.0.0-Beta2
 
 - [249](https://github.com/Dalmirog/OctoPosh/issues/249): `Get-OctopusRelease` now includes package info.
