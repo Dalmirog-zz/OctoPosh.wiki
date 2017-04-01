@@ -16,7 +16,7 @@ Param
 
 Begin
 {    
-    $cmdlets = Get-Command -Module $Module | select -ExpandProperty Name
+    $cmdlets = Get-Command -Module $Module | select -ExpandProperty Name    
     
     #Function to get the cmdlets formatted to add them to the Github wiki index
     function Get-WikiCmdlets{ 
@@ -55,7 +55,7 @@ Process
 
         "## Summary" | Out-File $OutFile -Append
         #$null = "$($help.Synopsis)`n" | Out-File $OutFile -Append
-        "$($help.Synopsis)`n" | Out-File $OutFile -Append
+        $help.description | Out-File $OutFile -Append
 
         if(![string]::IsNullOrEmpty($help.parameters)){
 
