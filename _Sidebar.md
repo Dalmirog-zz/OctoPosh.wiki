@@ -39,7 +39,7 @@
 
 **Advanced Examples**
 
-- [[Invoking Octo.exe | Invoking Octo.exe]]
+- [[Running deployments with Octoposh | Running deployments with Octoposh]]
 - [[Creating Resources|Creating Resources]]
 - [[Modifying Resources|Modifying Resources]]
 - [[Deleting Resources|Deleting Resources]]
