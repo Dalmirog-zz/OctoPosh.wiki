@@ -39,6 +39,7 @@
 
 **Advanced Examples**
 
+- [[Invoking Octo.exe | Invoking Octo.exe]]
 - [[Creating Resources|Creating Resources]]
 - [[Modifying Resources|Modifying Resources]]
 - [[Deleting Resources|Deleting Resources]]
