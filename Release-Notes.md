@@ -1,3 +1,7 @@
+### 0.6.4/1.0.0-Beta4
+
+- [253](https://github.com/Dalmirog/OctoPosh/issues/253) Get-Octopus* cmdlets will now return a single object instead of a list, if the final list of results only has 1 result.
+
 ### 0.6.3/1.0.0-Beta3
 
 - [183](https://github.com/Dalmirog/OctoPosh/issues/183): Octoposh now allows users to download and invoke `Octo.exe` to be able to create releases, start deployments and [much more](https://octopus.com/docs/api-and-integration/octo.exe-command-line).
