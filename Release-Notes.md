@@ -1,3 +1,7 @@
+### 0.6.5/1.0.0-Beta5
+
+- [253](https://github.com/Dalmirog/OctoPosh/issues/255) Upgraded Octopus.client to `4.13.13` for compatibility with latest Octopus version
+
 ### 0.6.4/1.0.0-Beta4
 
 - [253](https://github.com/Dalmirog/OctoPosh/issues/253) Get-Octopus* cmdlets will now return a single object instead of a list, if the final list of results only has 1 result.
