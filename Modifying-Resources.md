@@ -175,6 +175,19 @@ $team.ProjectIds.Add($project.id)
 Update-OctopusResource -Resource $team -Verbose
 ```
 
+### Add an Environment to a team's scope
+```Powershell
+$EnvironmentName = "MyEnvironment"
+$TeamName = "MyTeam"
+
+$team = Get-OctopusTeam -TeamName $TeamName -ResourceOnly
+$environment  = Get-OctopusEnvironment -EnvironmentName $EnvironmentName -ResourceOnly
+
+$team.ProjectIds.Add($Environment.id)
+
+Update-OctopusResource -Resource $team -Verbose
+```
+
 ## Users
 
 ### Change a user display name
