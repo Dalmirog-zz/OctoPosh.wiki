@@ -162,6 +162,18 @@ $team.MemberUserIds.Add($user.id)
 
 Update-OctopusResource -Resource $team
 ```
+### Add a project to a team's scope
+```Powershell
+$ProjectName = "MyProject"
+$TeamName = "MyTeam"
+
+$team = Get-OctopusTeam -TeamName $TeamName -ResourceOnly
+$Project  = Get-OctopusProject -ProjectName $ProjectName -ResourceOnly
+
+$team.ProjectIds.Add($project.id)
+
+Update-OctopusResource -Resource $team -Verbose
+```
 
 ## Users
 
