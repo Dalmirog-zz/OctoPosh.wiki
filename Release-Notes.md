@@ -1,3 +1,9 @@
+### 0.6.7/1.0.0-Beta7
+
+- [264](https://github.com/Dalmirog/OctoPosh/issues/264) Brought back pipeline support for `Update-OctopusResource` and `Remove-OctopusResource`.
+
+
+
 ### 0.6.6/1.0.0-Beta6
 
 - [261](https://github.com/Dalmirog/OctoPosh/issues/261) Upgraded Octopus.client to `4.15.3` for compatibility with latest Octopus version
