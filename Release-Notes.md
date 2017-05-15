@@ -1,3 +1,11 @@
+### 0.6.6/1.0.0-Beta6
+
+- [261](https://github.com/Dalmirog/OctoPosh/issues/261) Upgraded Octopus.client to `4.15.3` for compatibility with latest Octopus version
+
+- [260](https://github.com/Dalmirog/OctoPosh/issues/260) `Get-OctopusVariableSet` now properly returns the variable's value.
+
+- [262](https://github.com/Dalmirog/OctoPosh/issues/262) Doc fixes.
+
 ### 0.6.5/1.0.0-Beta5
 
 - [255](https://github.com/Dalmirog/OctoPosh/issues/255) Upgraded Octopus.client to `4.13.13` for compatibility with latest Octopus version
