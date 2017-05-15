@@ -1,3 +1,7 @@
+### 0.6.8/1.0.0-Beta8
+
+- [268](https://github.com/Dalmirog/OctoPosh/issues/268) `Update-OctopusResource` can update Variable Sets again (both project and library).
+
 ### 0.6.7/1.0.0-Beta7
 
 - [264](https://github.com/Dalmirog/OctoPosh/issues/264) Brought back pipeline support for `Update-OctopusResource` and `Remove-OctopusResource`.
