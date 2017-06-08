@@ -1,3 +1,7 @@
+### 0.6.9/1.0.0-Beta9
+
+- [275](https://github.com/Dalmirog/OctoPosh/issues/275) `Update-OctopusResource` now supports updating Releases.
+
 ### 0.6.8/1.0.0-Beta8
 
 - [268](https://github.com/Dalmirog/OctoPosh/issues/268) `Update-OctopusResource` can update Variable Sets again (both project and library).
