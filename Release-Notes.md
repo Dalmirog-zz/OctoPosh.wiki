@@ -1,3 +1,10 @@
+### 0.6.10/1.0.0-Beta10
+
+- [281](https://github.com/Dalmirog/OctoPosh/issues/281) `Get-OctopusDeployment` no longer fails if deployment is in progress.
+- [277](https://github.com/Dalmirog/OctoPosh/issues/277) `-ProjectName` and `-EnvironmentName` parameters of `Get-OctopusDeployment` are now case insensitive.
+- [273](https://github.com/Dalmirog/OctoPosh/issues/273) Objects returned by cmdlets can now be used with the pipeline.
+- [270](https://github.com/Dalmirog/OctoPosh/issues/270) Doc fixes.
+
 ### 0.6.9/1.0.0-Beta9
 
 - [275](https://github.com/Dalmirog/OctoPosh/issues/275) `Update-OctopusResource` now supports updating Releases.
@@ -9,7 +16,6 @@
 ### 0.6.7/1.0.0-Beta7
 
 - [264](https://github.com/Dalmirog/OctoPosh/issues/264) Brought back pipeline support for `Update-OctopusResource` and `Remove-OctopusResource`.
-
 
 
 ### 0.6.6/1.0.0-Beta6
