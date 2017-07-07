@@ -1,5 +1,6 @@
 ### 0.6.10/1.0.0-Beta10
 
+- [286](https://github.com/Dalmirog/OctoPosh/issues/286) Upgraded Octopus.client to `4.19.0` for compatibility with latest Octopus version
 - [281](https://github.com/Dalmirog/OctoPosh/issues/281) `Get-OctopusDeployment` no longer fails if deployment is in progress.
 - [277](https://github.com/Dalmirog/OctoPosh/issues/277) `-ProjectName` and `-EnvironmentName` parameters of `Get-OctopusDeployment` are now case insensitive.
 - [273](https://github.com/Dalmirog/OctoPosh/issues/273) Objects returned by cmdlets can now be used with the pipeline.
